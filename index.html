@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>PureScan — Food Safety Scanner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F5F2EC;
+            --bg2: #EDE9E0;
+            --card: #FFFCF7;
+            --green: #1A3A2A;
+            --green2: #2D5A3D;
+            --green3: #4A8B5C;
+            --leaf: #6BAE7A;
+            --amber: #D4862C;
+            --amber-light: #F5C87A;
+            --red: #C0392B;
+            --blue: #2E6DA4;
+            --text: #1C1C1C;
+            --text2: #4A4A4A;
+            --text3: #8A8A8A;
+            --border: #D8D2C4;
+            --shadow: 0 4px 24px rgba(26, 58, 42, 0.08);
+            --shadow-lg: 0 12px 48px rgba(26, 58, 42, 0.14);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ─── HEADER ─── */
+        .header {
+            background: var(--green);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--leaf);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.72rem;
+            margin-top: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* ─── MAIN CONTAINER ─── */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* ─── HERO SECTION ─── */
+        #home-screen {
+            padding: 32px 20px 24px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 36px 24px;
+            background: var(--card);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(107, 174, 122, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .scan-icon-wrap {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--bg2), var(--bg));
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .scan-corners {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+        }
+
+        .scan-corners::before,
+        .scan-corners::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: var(--green);
+            border-style: solid;
+        }
+
+        .scan-corners::before {
+            top: 8px;
+            left: 8px;
+            border-width: 3px 0 0 3px;
+            border-radius: 4px 0 0 0;
+        }
+
+        .scan-corners::after {
+            bottom: 8px;
+            right: 8px;
+            border-width: 0 3px 3px 0;
+            border-radius: 0 0 4px 0;
+        }
+
+        .scan-icon-wrap svg {
+            width: 32px;
+            height: 32px;
+            color: var(--green);
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            color: var(--text2);
+            font-size: 0.9rem;
+            line-height: 1.55;
+            max-width: 280px;
+            margin: 0 auto 28px;
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            letter-spacing: 0.2px;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: var(--green2);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(26, 58, 42, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .divider-text {
+            text-align: center;
+            color: var(--text3);
+            font-size: 0.78rem;
+            margin: 14px 0;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .barcode-input {
+            flex: 1;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .barcode-input:focus {
+            border-color: var(--green);
+        }
+
+        .barcode-input::placeholder {
+            color: var(--text3);
+        }
+
+        .btn-search {
+            background: var(--green2);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-search:hover {
+            background: var(--green);
+        }
+
+        /* Feature pills */
+        .feature-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill:hover {
+            border-color: var(--green3);
+            background: rgba(107, 174, 122, 0.06);
+        }
+
+        .pill-icon {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .pill-label {
+            font-size: 0.72rem;
+            color: var(--text2);
+            font-weight: 500;
+        }
+
+        /* ─── SCANNER MODAL ─── */
+        #scanner-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.88);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #scanner-modal.open {
+            display: flex;
+        }
+
+        .scan-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #6BAE7A, transparent);
+            animation: scanAnim 2s linear infinite;
+        }
+
+        @keyframes scanAnim {
+            0% {
+                top: 0
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .btn-close-scanner {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            z-index: 10;
+        }
+
+        /* Quagga live scanner */
+        #panel-live {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #panel-live video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #panel-live canvas.drawingBuffer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* ─── RESULTS SCREEN ─── */
+        #result-screen {
+            display: none;
+            padding-bottom: 40px;
+        }
+
+        .result-header {
+            background: var(--green);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .result-header h3 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .result-header-right {
+            margin-left: auto;
+        }
+
+        /* Product hero card */
+        .product-card {
+            margin: 16px;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .product-image-wrap {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--bg2), var(--bg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 16px;
+        }
+
+        .product-image-placeholder {
+            font-size: 5rem;
+            opacity: 0.3;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 2px;
+        }
+
+        .product-brand {
+            color: var(--text3);
+            font-size: 0.82rem;
+            margin-bottom: 2px;
+        }
+
+        .product-category {
+            color: var(--text2);
+            font-size: 0.78rem;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .product-info-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-voice {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(26, 58, 42, 0.3);
+        }
+
+        .btn-voice:hover {
+            background: var(--green2);
+            transform: scale(1.05);
+        }
+
+        .btn-voice.speaking {
+            animation: pulse 1.2s infinite;
+            background: var(--green3);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 4px 12px rgba(26, 58, 42, 0.3);
+            }
+
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 4px 20px rgba(26, 58, 42, 0.5);
+            }
+        }
+
+        /* Score gauge */
+        .score-card {
+            margin: 0 16px 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .score-gauge {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 5px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            position: relative;
+        }
+
+        .score-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .score-denom {
+            color: var(--text3);
+            font-size: 0.8rem;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .score-label-text {
+            font-size: 0.72rem;
+            color: var(--text3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Consumption badge */
+        .consumption-card {
+            margin: 0 16px 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .consumption-icon {
+            font-size: 1.5rem;
+        }
+
+        .consumption-text h4 {
+            font-size: 0.78rem;
+            color: var(--text3);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .consumption-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Info cards */
+        .info-card {
+            margin: 0 16px 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 14px 16px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header-icon {
+            font-size: 1rem;
+        }
+
+        .card-header h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--green);
+        }
+
+        .card-body {
+            padding: 14px 16px;
+        }
+
+        .health-summary-text {
+            font-size: 0.86rem;
+            line-height: 1.65;
+            color: var(--text2);
+        }
+
+        /* Additives list */
+        .additive-item {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--bg2);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .additive-item:last-child {
+            border-bottom: none;
+        }
+
+        .additive-item:hover {
+            background: rgba(107, 174, 122, 0.05);
+        }
+
+        .additive-status-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .additive-main {
+            flex: 1;
+        }
+
+        .additive-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .additive-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .additive-detail {
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--text2);
+            margin-top: 4px;
+            display: none;
+        }
+
+        .additive-item.expanded .additive-detail {
+            display: block;
+        }
+
+        .chevron {
+            font-size: 0.7rem;
+            color: var(--text3);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .additive-item.expanded .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Status colors */
+        .status-safe {
+            color: #2D6B3C;
+        }
+
+        .status-caution {
+            color: #C17A1A;
+        }
+
+        .status-danger {
+            color: var(--red);
+        }
+
+        .bg-safe {
+            background: rgba(45, 107, 60, 0.1);
+            color: #2D6B3C;
+        }
+
+        .bg-caution {
+            background: rgba(193, 122, 26, 0.12);
+            color: #C17A1A;
+        }
+
+        .bg-danger {
+            background: rgba(192, 57, 43, 0.1);
+            color: var(--red);
+        }
+
+        .score-safe {
+            border-color: #4A8B5C;
+            color: #2D6B3C;
+        }
+
+        .score-caution {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .score-danger {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .badge-safe {
+            background: rgba(45, 107, 60, 0.12);
+            color: #2D6B3C;
+        }
+
+        .badge-caution {
+            background: rgba(193, 122, 26, 0.12);
+            color: #C17A1A;
+        }
+
+        .badge-danger {
+            background: rgba(192, 57, 43, 0.1);
+            color: var(--red);
+        }
+
+        /* Regulatory approvals */
+        .approval-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 14px 16px;
+        }
+
+        .approval-chip {
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            color: var(--text2);
+            background: var(--bg);
+        }
+
+        /* Safer alternatives */
+        .alt-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--bg2);
+        }
+
+        .alt-item:last-child {
+            border-bottom: none;
+        }
+
+        .alt-name {
+            font-weight: 600;
+            font-size: 0.86rem;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .alt-reason {
+            font-size: 0.78rem;
+            color: var(--text2);
+            line-height: 1.5;
+        }
+
+        /* Research sources */
+        .source-item {
+            padding: 8px 16px;
+            border-bottom: 1px solid var(--bg2);
+            font-size: 0.76rem;
+            color: var(--text2);
+            line-height: 1.5;
+        }
+
+        .source-item:last-child {
+            border-bottom: none;
+        }
+
+        .source-item::before {
+            content: '📖 ';
+            font-size: 0.7rem;
+        }
+
+        /* Scan another button */
+        .btn-scan-another {
+            display: block;
+            margin: 16px;
+            background: transparent;
+            border: 2px solid var(--green);
+            color: var(--green);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            text-align: center;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-scan-another:hover {
+            background: var(--green);
+            color: #fff;
+        }
+
+        /* ─── SAMPLES ─── */
+        #samples-section {
+            padding: 0 20px 32px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 4px;
+        }
+
+        .section-sub {
+            font-size: 0.78rem;
+            color: var(--text3);
+            margin-bottom: 14px;
+        }
+
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .sample-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-sizing: border-box;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .sample-card:hover {
+            border-color: var(--green3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 58, 42, 0.1);
+        }
+
+        .sample-barcode {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            color: var(--text3);
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sample-name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1px;
+            line-height: 1.3;
+        }
+
+        .sample-brand {
+            font-size: 0.72rem;
+            color: var(--text3);
+            margin-bottom: 6px;
+        }
+
+        .sample-score-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sample-score {
+            font-family: 'DM Mono', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .sample-label {
+            font-size: 0.66rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Loading spinner */
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--green);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader p {
+            color: var(--text3);
+            font-size: 0.85rem;
+        }
+
+        /* Not found card */
+        .not-found {
+            margin: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .not-found-emoji {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .not-found h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .not-found p {
+            font-size: 0.83rem;
+            color: var(--text2);
+            line-height: 1.6;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--green);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: transform 0.3s;
+            z-index: 300;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media(min-width:600px) {
+            .container {
+                max-width: 520px;
+            }
+
+            .samples-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ─── ADMIN PANEL ─── */
+        #admin-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        #admin-overlay.open {
+            display: block;
+        }
+
+        .admin-panel {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .admin-header {
+            background: var(--green);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .admin-header p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.72rem;
+            margin-top: 2px;
+        }
+
+        .btn-close-admin {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .admin-tab {
+            flex: 1;
+            padding: 10px 6px;
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text3);
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .admin-tab.active {
+            color: var(--green);
+            border-bottom-color: var(--green);
+        }
+
+        .admin-body {
+            padding: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 13px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text2);
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .form-label span {
+            color: var(--amber);
+            margin-left: 2px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.88rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--green);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 72px;
+            line-height: 1.5;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .additive-row {
+            display: grid;
+            grid-template-columns: 1fr 100px 28px;
+            gap: 6px;
+            align-items: start;
+            margin-bottom: 6px;
+        }
+
+        .additive-row-detail {
+            margin-bottom: 10px;
+            padding: 0 34px 0 0;
+        }
+
+        .btn-add-row {
+            background: var(--bg2);
+            border: 1.5px dashed var(--border);
+            color: var(--green);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-add-row:hover {
+            background: rgba(107, 174, 122, 0.1);
+            border-color: var(--green3);
+        }
+
+        .btn-del-row {
+            background: rgba(192, 57, 43, 0.08);
+            border: none;
+            color: var(--red);
+            border-radius: 6px;
+            width: 28px;
+            height: 34px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-submit:hover {
+            background: var(--green2);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .products-list {
+            max-height: 420px;
+            overflow-y: auto;
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--bg2);
+            transition: background 0.15s;
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-row:hover {
+            background: var(--bg);
+        }
+
+        .pr-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .pr-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pr-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pr-barcode {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text3);
+        }
+
+        .pr-tag {
+            font-size: 0.66rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 4px;
+        }
+
+        .pr-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-edit,
+        .btn-del {
+            border: none;
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-edit {
+            background: rgba(45, 107, 60, 0.1);
+            color: var(--green);
+        }
+
+        .btn-del {
+            background: rgba(192, 57, 43, 0.08);
+            color: var(--red);
+        }
+
+        .admin-empty {
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--text3);
+            font-size: 0.85rem;
+        }
+
+        .admin-empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        .section-divider {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 8px 12px 4px;
+            background: var(--bg2);
+        }
+
+        .import-box {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .import-box:hover {
+            border-color: var(--green3);
+            background: rgba(107, 174, 122, 0.04);
+        }
+
+        .import-box p {
+            font-size: 0.82rem;
+            color: var(--text2);
+            margin-top: 6px;
+        }
+
+        .score-preview {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg2);
+            border-radius: 8px;
+            margin-top: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* ─── ADMIN LOGIN MODAL ─── */
+        #login-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #login-modal.open {
+            display: flex;
+        }
+
+        .login-box {
+            background: var(--card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 320px;
+            overflow: hidden;
+            animation: loginPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes loginPop {
+            from {
+                transform: scale(0.85);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .login-top {
+            background: var(--green);
+            padding: 24px 20px 18px;
+            text-align: center;
+        }
+
+        .login-lock {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .login-top h3 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .login-top p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.73rem;
+            margin-top: 3px;
+        }
+
+        .login-body {
+            padding: 22px 20px 20px;
+        }
+
+        .pw-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .pw-wrap {
+            position: relative;
+        }
+
+        .pw-input {
+            width: 100%;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 12px 42px 12px 14px;
+            font-size: 1rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--text);
+            outline: none;
+            letter-spacing: 3px;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .pw-input:focus {
+            border-color: var(--green);
+        }
+
+        .pw-input.shake {
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            20% {
+                transform: translateX(-8px)
+            }
+
+            40% {
+                transform: translateX(8px)
+            }
+
+            60% {
+                transform: translateX(-5px)
+            }
+
+            80% {
+                transform: translateX(5px)
+            }
+        }
+
+        .pw-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text3);
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .pw-error {
+            color: var(--red);
+            font-size: 0.75rem;
+            margin-top: 6px;
+            min-height: 16px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .pw-attempts {
+            font-size: 0.7rem;
+            color: var(--text3);
+            text-align: center;
+            margin-top: 3px;
+        }
+
+        .lockout-msg {
+            background: rgba(192, 57, 43, 0.08);
+            border: 1px solid rgba(192, 57, 43, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--red);
+            display: none;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            margin-top: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-login:hover {
+            background: var(--green2);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-cancel-login {
+            width: 100%;
+            background: transparent;
+            color: var(--text3);
+            border: none;
+            padding: 9px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            margin-top: 2px;
+        }
+
+        .btn-cancel-login:hover {
+            color: var(--text);
+        }
+
+        .login-hint {
+            font-size: 0.68rem;
+            color: var(--text3);
+            text-align: center;
+            margin-top: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-logo">
+                <div class="logo-icon">🌿</div>
+                <div>
+                    <h1>PureScan</h1>
+                    <p>Food Safety Scanner</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" onclick="goHome()" title="Home">🏠</button>
+                <div id="secret-tap-zone" onclick="handleSecretTap()"
+                    style="position:absolute;top:0;left:0;width:68px;height:60px;z-index:50;cursor:default;-webkit-tap-highlight-color:transparent;">
+                </div>
+            </div>
+        </div>
+
+        <!-- HOME SCREEN -->
+        <div id="home-screen">
+            <div class="hero">
+                <div class="scan-icon-wrap">
+                    <div class="scan-corners"></div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <path d="M14 14h3v3h-3zM17 17h4M17 21h4M21 17v4" />
+                    </svg>
+                </div>
+                <h2>Scan & Know</h2>
+                <p>Instantly discover what's in your food and make healthier choices</p>
+                <button class="btn-primary" onclick="openScanner()">
+                    <span>⊡</span> Scan Barcode
+                </button>
+                <div class="divider-text">or enter manually</div>
+                <div class="input-row">
+                    <input class="barcode-input" id="barcode-input" type="text" placeholder="Enter barcode number..."
+                        maxlength="20" onkeydown="if(event.key==='Enter')searchProduct()">
+                    <button class="btn-search" onclick="searchProduct()">🔍</button>
+                </div>
+            </div>
+
+            <div class="feature-pills">
+                <div class="pill">
+                    <div class="pill-icon">🌿</div>
+                    <div class="pill-label">Additive Analysis</div>
+                </div>
+                <div class="pill">
+                    <div class="pill-icon">⊡</div>
+                    <div class="pill-label">Instant Results</div>
+                </div>
+                <div class="pill">
+                    <div class="pill-icon">🔊</div>
+                    <div class="pill-label">Voice Guide</div>
+                </div>
+            </div>
+
+            <div id="samples-section" style="padding:20px 0 32px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                    <div class="section-title" style="margin-bottom:0;">Try Sample Products</div>
+                    <span id="front-db-count"
+                        style="background:var(--green);color:#fff;font-size:0.7rem;font-weight:600;padding:3px 10px;border-radius:20px;font-family:'DM Sans',sans-serif;"></span>
+                </div>
+                <div class="section-sub">Tap any product below to see a full safety analysis</div>
+                <div class="samples-grid" id="samples-grid"></div>
+            </div>
+        </div>
+
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p>Analysing product…</p>
+        </div>
+
+        <div id="result-screen"></div>
+    </div>
+
+    <!-- SCANNER MODAL -->
+    <div id="scanner-modal">
+        <div style="background:#111;border-radius:20px;overflow:hidden;width:340px;max-width:95vw;position:relative;">
+            <div style="display:flex;background:#000;border-bottom:1px solid #333;">
+                <button id="tab-live" onclick="switchTab('live')"
+                    style="flex:1;padding:11px;background:var(--green);color:#fff;border:none;font-size:0.82rem;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;">
+                    📷 Live Camera
+                </button>
+                <button id="tab-upload" onclick="switchTab('upload')"
+                    style="flex:1;padding:11px;background:#222;color:#aaa;border:none;font-size:0.82rem;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;">
+                    🖼 Upload Image
+                </button>
+            </div>
+
+            <!-- Live camera panel — Quagga renders INTO this div -->
+            <div id="panel-live">
+                <!-- Overlay UI on top of Quagga's video -->
+                <div
+                    style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:2;">
+                    <div
+                        style="width:200px;height:110px;border:2px solid rgba(255,255,255,0.7);border-radius:10px;position:relative;">
+                        <div class="scan-line"></div>
+                        <div
+                            style="position:absolute;top:-3px;left:-3px;width:20px;height:20px;border-top:3px solid #6BAE7A;border-left:3px solid #6BAE7A;border-radius:3px 0 0 0;">
+                        </div>
+                        <div
+                            style="position:absolute;top:-3px;right:-3px;width:20px;height:20px;border-top:3px solid #6BAE7A;border-right:3px solid #6BAE7A;border-radius:0 3px 0 0;">
+                        </div>
+                        <div
+                            style="position:absolute;bottom:-3px;left:-3px;width:20px;height:20px;border-bottom:3px solid #6BAE7A;border-left:3px solid #6BAE7A;border-radius:0 0 0 3px;">
+                        </div>
+                        <div
+                            style="position:absolute;bottom:-3px;right:-3px;width:20px;height:20px;border-bottom:3px solid #6BAE7A;border-right:3px solid #6BAE7A;border-radius:0 0 3px 0;">
+                        </div>
+                    </div>
+                    <div
+                        style="color:rgba(255,255,255,0.7);font-size:0.76rem;margin-top:14px;text-align:center;padding:0 20px;">
+                        Align barcode within the frame
+                    </div>
+                </div>
+                <!-- Status overlay -->
+                <div id="cam-status"
+                    style="position:absolute;inset:0;background:rgba(0,0,0,0.82);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:3;">
+                    <div style="font-size:2.5rem;margin-bottom:10px;">📷</div>
+                    <div id="cam-status-text"
+                        style="font-size:0.85rem;color:#ccc;text-align:center;padding:0 20px;line-height:1.5;">Starting
+                        camera…</div>
+                    <button id="btn-retry-cam" onclick="startLiveCamera()"
+                        style="display:none;margin-top:14px;background:var(--green);color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.82rem;">Retry</button>
+                </div>
+            </div>
+
+            <div id="panel-upload" style="display:none;padding:24px 20px;text-align:center;">
+                <div style="font-size:3rem;margin-bottom:10px;">📂</div>
+                <div style="color:#ccc;font-size:0.85rem;margin-bottom:16px;line-height:1.5;">
+                    Take a photo of the barcode<br>or upload an image from gallery
+                </div>
+                <label for="img-upload-file"
+                    style="display:block;background:var(--green);color:#fff;padding:11px 20px;border-radius:10px;cursor:pointer;font-weight:600;font-size:0.88rem;margin-bottom:10px;">
+                    📷 Take Photo / Upload
+                </label>
+                <input type="file" id="img-upload-file" accept="image/*" capture="environment" style="display:none"
+                    onchange="decodeUploadedImage(event)">
+                <div id="upload-result" style="margin-top:10px;min-height:24px;color:#aaa;font-size:0.78rem;"></div>
+            </div>
+
+            <div style="padding:12px 14px;background:#1a1a1a;display:flex;gap:8px;align-items:center;">
+                <input id="modal-barcode-input" type="text" placeholder="Or type barcode here…"
+                    style="flex:1;background:#2a2a2a;border:1px solid #444;border-radius:8px;padding:9px 12px;color:#fff;font-family:'DM Mono',monospace;font-size:0.85rem;outline:none;"
+                    onkeydown="if(event.key==='Enter'){const v=this.value.trim();if(v){closeScanner();loadProduct(v);}}">
+                <button
+                    onclick="const v=document.getElementById('modal-barcode-input').value.trim();if(v){closeScanner();loadProduct(v);}"
+                    style="background:var(--green);color:#fff;border:none;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:0.85rem;">Go</button>
+            </div>
+
+            <button class="btn-close-scanner" onclick="closeScanner()">✕</button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Quagga barcode scanning library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+
+    <script>
+        const PRODUCT_DB = { "5449000000996": { "name": "Coca-Cola Classic", "brand": "The Coca-Cola Company", "category": "Beverage – Carbonated Soft Drink", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_bottle_ca1915.jpg/220px-Coca-Cola_bottle_ca1915.jpg", "safety_score": 55, "safety_label": "MODERATE CAUTION", "consumption": "OCCASIONAL", "health_summary": "Coca-Cola Classic contains 39g sugar per 355ml can — exceeding WHO's 25g/day free sugar limit. Regular consumption is linked to type 2 diabetes, dental erosion, and weight gain (Te Morenga et al., BMJ 2013). Phosphoric acid contributes to enamel erosion and may reduce bone density. Caramel colour Class IV contains 4-MEI (IARC Group 2B probable carcinogen). Caffeine (34mg/can) is safe for most adults up to 400mg/day (EFSA 2015).", "additives": [{ "name": "High Fructose Corn Syrup / Sucrose", "status": "caution", "detail": "39g/can exceeds WHO 25g/day free sugar limit. Linked to obesity, T2 diabetes. Ref: Te Morenga et al. BMJ 2013." }, { "name": "Phosphoric Acid (E338)", "status": "caution", "detail": "Dental enamel erosion; reduced bone density at high intake. Ref: Wyshak G., Osteoporosis Int. 2000." }, { "name": "Caffeine (34mg/can)", "status": "caution", "detail": "Safe ≤400mg/day adults (EFSA 2015). Avoid in pregnancy, children, cardiac conditions." }, { "name": "Caramel Colour Class IV (E150d)", "status": "caution", "detail": "Contains 4-MEI, IARC Group 2B probable carcinogen at high doses. NTP 2007." }, { "name": "Natural Flavours", "status": "safe", "detail": "Proprietary blend; GRAS by FDA." }, { "name": "Carbon Dioxide", "status": "safe", "detail": "Inert carbonation gas; no health concerns." }], "regulatory_approvals": ["FDA (GRAS)", "EFSA", "FSANZ", "FSSAI", "Health Canada"], "safer_alternatives": [{ "name": "Sparkling water (unsweetened)", "reason": "No sugars, sweeteners, or phosphoric acid." }, { "name": "Kombucha (low sugar)", "reason": "Contains probiotics; lower sugar." }, { "name": "Herbal iced tea", "reason": "Zero additives; polyphenol antioxidants." }], "research_sources": ["Te Morenga et al. (2013) BMJ 346:e7492", "EFSA (2015) Caffeine safety opinion", "Wyshak G. (2000) Osteoporosis Int. 11:564–569", "NTP (2007) Technical Report on 4-MEI"] }, "5000112548167": { "name": "Diet Coke UK", "brand": "Coca-Cola", "category": "Beverage – Diet Carbonated Soft Drink", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Diet_Coke_can.png/220px-Diet_Coke_can.png", "safety_score": 62, "safety_label": "GOOD", "consumption": "WEEKLY", "health_summary": "Diet Coke is generally safe for most adults in moderation. Aspartame is rigorously evaluated — EFSA 2013 comprehensive re-evaluation confirmed safety at approved ADI (40mg/kg bw/day). Main concerns: dental erosion from phosphoric acid, caffeine (46mg/can), and mandatory PKU warning for aspartame. Should not replace water as primary beverage.", "additives": [{ "name": "Aspartame (E951)", "status": "caution", "detail": "ADI 40mg/kg bw/day. Contraindicated in PKU. EFSA 2013 re-evaluation confirmed safety." }, { "name": "Acesulfame Potassium (E950)", "status": "safe", "detail": "ADI 9mg/kg/day; no carcinogenicity at approved doses. EFSA 2000." }, { "name": "Caramel Colour IV (E150d)", "status": "caution", "detail": "4-MEI content; IARC Group 2B. Low levels but cumulative concern." }, { "name": "Phosphoric Acid (E338)", "status": "caution", "detail": "Dental erosion; potential bone density reduction." }, { "name": "Citric Acid (E330)", "status": "safe", "detail": "Naturally occurring; GRAS. Minor dental erosion risk at high frequency." }, { "name": "Caffeine (46mg/can)", "status": "caution", "detail": "Safe ≤400mg/day adults (EFSA 2015). Avoid in pregnancy, children." }, { "name": "Natural Flavourings", "status": "safe", "detail": "GRAS; proprietary formula." }, { "name": "Carbon Dioxide", "status": "safe", "detail": "Inert carbonation gas." }], "regulatory_approvals": ["EFSA", "UK FSA", "European Commission", "FDA"], "safer_alternatives": [{ "name": "Sparkling water (plain)", "reason": "No sweeteners, colorants, or caffeine." }, { "name": "Still water", "reason": "Best hydration; zero additives." }, { "name": "Unsweetened herbal tea", "reason": "No sweeteners; caffeine-free options available." }], "research_sources": ["EFSA (2013) Aspartame re-evaluation EFSA Journal 11(12):3496", "EFSA (2015) Safety of caffeine EFSA Journal 13(5):4102", "NTP (2007) 4-MEI Technical Report"] }, "7613036070508": { "name": "Nescafé Classic Instant Coffee", "brand": "Nestlé", "category": "Beverage – Instant Coffee", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Nescafe_classic.jpg/220px-Nescafe_classic.jpg", "safety_score": 78, "safety_label": "GOOD", "consumption": "DAILY (moderate)", "health_summary": "Black coffee is one of the most-studied beverages globally. A BMJ 2017 meta-analysis of 200+ studies found 3–5 cups/day associated with reduced T2 diabetes, Parkinson's, liver cirrhosis, and certain cancers. EFSA deems 400mg caffeine/day safe for healthy adults. Caution: trace acrylamide (IARC 2A) from roasting; avoid in pregnancy (limit 200mg/day).", "additives": [{ "name": "Spray-dried Coffee Extract", "status": "safe", "detail": "GRAS; chlorogenic acids antioxidant benefit. Ref: Bhupathiraju et al. Diabetologia 2014." }, { "name": "Caffeine (~70mg/tsp)", "status": "caution", "detail": "Safe ≤400mg/day adults; ≤200mg/day pregnant women (EFSA 2015)." }, { "name": "Acrylamide (trace processing by-product)", "status": "caution", "detail": "IARC Group 2A probable carcinogen. Forms during roasting. Levels in coffee are low. EFSA CONTAM 2015." }], "regulatory_approvals": ["FDA", "EFSA", "Health Canada", "FSSAI", "FSANZ"], "safer_alternatives": [{ "name": "Filtered drip coffee", "reason": "Lower acrylamide; same antioxidant benefits." }, { "name": "Green tea", "reason": "Lower caffeine; L-theanine calm alertness; EGCG antioxidants." }, { "name": "Chicory coffee (caffeine-free)", "reason": "Coffee-like flavour; prebiotic inulin for gut health." }], "research_sources": ["Poole R. et al. (2017) BMJ 359:j5024 — coffee & health meta-analysis", "EFSA (2015) Safety of caffeine", "EFSA CONTAM Panel (2015) acrylamide in food"] }, "3560070762513": { "name": "Evian Natural Spring Water", "brand": "Danone", "category": "Beverage – Natural Mineral Water", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Evian_natural_spring_water_bottle.jpg/220px-Evian_natural_spring_water_bottle.jpg", "safety_score": 98, "safety_label": "EXCELLENT", "consumption": "DAILY", "health_summary": "Evian is naturally filtered through the Alps over 15 years, delivering a balanced mineral profile: calcium 80mg/L (bone health), magnesium 26mg/L (muscle function), bicarbonate 360mg/L (natural buffer). Zero additives, preservatives, or processing agents. Meets WHO Drinking Water Quality Guidelines and EU Mineral Water Directive 2009/54/EC. Suitable for all populations including infants and pregnant women.", "additives": [{ "name": "Calcium (80mg/L)", "status": "safe", "detail": "Contributes to bone health. Within WHO guidelines." }, { "name": "Magnesium (26mg/L)", "status": "safe", "detail": "Electrolyte; muscle and nerve function." }, { "name": "Bicarbonate (360mg/L)", "status": "safe", "detail": "Natural buffer; may aid acid reflux." }, { "name": "Silica (15mg/L)", "status": "safe", "detail": "Naturally occurring mineral; no health concerns." }], "regulatory_approvals": ["WHO Drinking Water Quality Guidelines", "EU Directive 2009/54/EC", "FDA"], "safer_alternatives": [], "research_sources": ["WHO (2017) Guidelines for Drinking-water Quality 4th edition", "EU Council Directive 2009/54/EC"] }, "7622210100108": { "name": "Oreo Original", "brand": "Mondelēz International", "category": "Snack – Sandwich Cookie", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Oreo-Two-Cookies.jpg/320px-Oreo-Two-Cookies.jpg", "safety_score": 45, "safety_label": "CAUTION", "consumption": "OCCASIONAL", "health_summary": "Oreos are NOVA Group 4 ultra-processed foods. Srour et al. (BMJ 2019) linked ultra-processed food consumption to increased cancer and all-cause mortality risk. 3 cookies = 14g added sugar (56% of WHO daily limit). Palm oil contributes genotoxic glycidyl ester concerns (EFSA CONTAM 2018). High glycaemic index (~70) causes rapid blood sugar spikes.", "additives": [{ "name": "Sugar (45g/100g)", "status": "caution", "detail": "3 cookies = 14g added sugar. WHO recommends <25g/day. Ref: WHO 2015." }, { "name": "Palm Oil", "status": "caution", "detail": "Genotoxic glycidyl esters from refining (EFSA CONTAM 2018); 50% saturated fat." }, { "name": "Enriched Wheat Flour", "status": "safe", "detail": "Refined carbohydrate; gluten allergen. High GI." }, { "name": "Soy Lecithin (E322)", "status": "safe", "detail": "Emulsifier; GRAS. Soy allergen." }, { "name": "Vanillin", "status": "safe", "detail": "Synthetic vanilla; GRAS at normal use levels." }, { "name": "Cocoa / Chocolate", "status": "safe", "detail": "Antioxidant flavonoids; no safety concerns at these quantities." }], "regulatory_approvals": ["FDA", "EFSA", "FSSAI", "FSANZ", "Health Canada"], "safer_alternatives": [{ "name": "Oat-based cookies (no added sugar)", "reason": "Whole grain fibre; lower glycaemic impact." }, { "name": "Dark chocolate (70%+ cocoa)", "reason": "Lower sugar; high flavonoid antioxidants." }, { "name": "Fresh fruit with nut butter", "reason": "Natural sugars with fibre; healthy fats." }], "research_sources": ["WHO (2015) Guideline on sugars intake", "Srour B. et al. (2019) BMJ 365:l1451 — ultra-processed foods & cancer", "EFSA CONTAM Panel (2018) glycidyl esters in oils", "Monteiro C.A. et al. (2019) NOVA classification"] }, "0016000119239": { "name": "Cheerios Original", "brand": "General Mills", "category": "Cereal – Whole Grain Oat", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Cheerios_box.jpg/220px-Cheerios_box.jpg", "safety_score": 75, "safety_label": "GOOD", "consumption": "DAILY", "health_summary": "Cheerios are made primarily from whole grain oats. FDA-approved heart health claim: oat beta-glucan soluble fibre lowers LDL cholesterol. Low sugar (1g/serving) and fat. Concern: EWG (2018) detected trace glyphosate residues. Trisodium phosphate may affect kidney function in sensitive individuals at high doses (EFSA ANS 2019).", "additives": [{ "name": "Whole Grain Oats", "status": "safe", "detail": "Beta-glucan soluble fibre lowers LDL. FDA heart health claim 1997." }, { "name": "Trisodium Phosphate (E339)", "status": "caution", "detail": "Acidity regulator. High intake may affect kidney function. EFSA ANS Panel 2019." }, { "name": "Modified Corn Starch", "status": "safe", "detail": "Stabiliser; GRAS." }, { "name": "Vitamins & Minerals", "status": "safe", "detail": "Fortification; beneficial for at-risk populations." }], "regulatory_approvals": ["FDA", "Health Canada", "EFSA", "FSANZ"], "safer_alternatives": [{ "name": "Steel-cut or rolled oats", "reason": "Minimally processed; no additives; highest beta-glucan." }, { "name": "Muesli (no added sugar)", "reason": "Oats, nuts, dried fruit; high fibre and micronutrients." }], "research_sources": ["FDA (1997) Oatmeal heart health claim", "EWG (2018) Breakfast cereals pesticide residues report", "EFSA ANS Panel (2019) Re-evaluation of phosphates"] }, "8076800195057": { "name": "Barilla Spaghetti No.5", "brand": "Barilla Group", "category": "Pasta – Dried Durum Wheat", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Barilla_spaghetti.jpg/220px-Barilla_spaghetti.jpg", "safety_score": 85, "safety_label": "SAFE", "consumption": "DAILY", "health_summary": "Barilla Spaghetti is made from just durum wheat semolina and water — one of the cleanest product labels in our database. Glycaemic index ~47–58 al dente (Jenkins et al. 1981); provides sustained energy. Mediterranean diet staple shown to reduce cardiovascular mortality (Trichopoulou et al. NEJM 2003). Contains gluten — not suitable for coeliac disease or NCGS.", "additives": [{ "name": "Durum Wheat Semolina", "status": "safe", "detail": "Whole food; complex carbs, 12% protein, B-vitamins. GI ~47–58. Gluten allergen." }, { "name": "Water", "status": "safe", "detail": "Processing water. No concerns." }], "regulatory_approvals": ["EFSA", "FDA", "FSANZ", "FSSAI", "Health Canada"], "safer_alternatives": [{ "name": "Whole wheat pasta", "reason": "Higher fibre (6g vs 3g/100g); lower GI; more micronutrients." }, { "name": "Chickpea or lentil pasta", "reason": "More protein and fibre; lower GI; good for diabetics." }, { "name": "Brown rice pasta", "reason": "Gluten-free; suitable for coeliac disease." }], "research_sources": ["Jenkins D.J. et al. (1981) Am J Clin Nutr — glycaemic index of pasta", "Trichopoulou A. et al. (2003) NEJM 348:2599 — Mediterranean diet & mortality"] }, "4005900000255": { "name": "Nutella", "brand": "Ferrero", "category": "Spread – Hazelnut & Cocoa", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Nutella_jar.jpg/220px-Nutella_jar.jpg", "safety_score": 38, "safety_label": "HIGH CAUTION", "consumption": "OCCASIONAL", "health_summary": "Nutella is 56% sugar and 20% palm oil — together 76% of the product. Two tablespoons (37g) = 21g sugar, exceeding WHO's 25g daily limit. EFSA CONTAM Panel (2018) established genotoxic concern for glycidyl fatty acid esters formed during palm oil refining. Only 13% hazelnuts; marketed nutrition is mostly marketing. Not suitable for daily use.", "additives": [{ "name": "Sugar (56%)", "status": "caution", "detail": "Single 37g serving exceeds WHO 25g/day free sugar limit. Ref: WHO 2015." }, { "name": "Palm Oil (20%)", "status": "caution", "detail": "Glycidyl esters (genotoxic, carcinogenic in animals) from refining. EFSA CONTAM 2018." }, { "name": "Hazelnuts (13%)", "status": "safe", "detail": "Rich in monounsaturated fats, Vit E, magnesium. Tree nut allergen." }, { "name": "Skimmed Milk Powder", "status": "safe", "detail": "Calcium, protein. Dairy allergen." }, { "name": "Cocoa Powder (7.4%)", "status": "safe", "detail": "Flavonoids; antioxidant benefit." }, { "name": "Soy Lecithin (E322)", "status": "safe", "detail": "Emulsifier; GRAS. Soy allergen." }, { "name": "Vanillin", "status": "safe", "detail": "Synthetic vanilla; GRAS." }], "regulatory_approvals": ["EFSA", "FDA", "Health Canada", "FSANZ", "FSSAI"], "safer_alternatives": [{ "name": "Natural hazelnut butter (no added sugar)", "reason": "Full hazelnut nutrition without excess sugar or palm oil." }, { "name": "Almond butter", "reason": "Higher Vit E; lower saturated fat; minimal processing." }, { "name": "Dark chocolate spread (70%+ cocoa)", "reason": "Antioxidant flavonoids; less sugar." }], "research_sources": ["EFSA CONTAM Panel (2018) — glycidyl esters hazard assessment", "WHO (2015) — free sugar guideline"] }, "5000159407236": { "name": "Heinz Tomato Ketchup", "brand": "Kraft Heinz", "category": "Condiment – Tomato Sauce", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Heinz_Tomato_Ketchup_bottle.jpg/220px-Heinz_Tomato_Ketchup_bottle.jpg", "safety_score": 65, "safety_label": "GOOD", "consumption": "WEEKLY", "health_summary": "Heinz Ketchup contains lycopene-rich tomato concentrate — Etminan et al. (2004) found 18–25% reduction in prostate cancer risk with lycopene intake. As a condiment (1 tbsp = 17g), sugar (3.9g) and sodium (190mg) contributions are manageable. High-volume daily use could contribute to exceeding sugar/sodium targets.", "additives": [{ "name": "Tomato Concentrate (148g/100g)", "status": "safe", "detail": "High lycopene; 18–25% lower prostate cancer risk. Ref: Etminan M. et al. Cancer Epidemiol 2004." }, { "name": "Spirit Vinegar", "status": "safe", "detail": "Acetic acid; natural preservative; GRAS." }, { "name": "Sugar (22.8g/100g)", "status": "caution", "detail": "~3.9g per 1 tbsp serving. Manageable as condiment." }, { "name": "Salt (2.07g sodium/100g)", "status": "caution", "detail": "High sodium diet linked to hypertension. Ref: He FJ & MacGregor GA, BMJ 2009." }, { "name": "Spice & Herb Extracts", "status": "safe", "detail": "Clove, cinnamon; GRAS." }], "regulatory_approvals": ["FDA", "EFSA", "UK FSA", "FSSAI", "FSANZ"], "safer_alternatives": [{ "name": "Homemade tomato sauce (no added sugar)", "reason": "Same lycopene; zero hidden sugars or sodium." }, { "name": "Heinz No Added Sugar Ketchup", "reason": "Lower caloric load; same tomato content." }], "research_sources": ["Etminan M. et al. (2004) Cancer Epidemiol Biomarkers Prev — lycopene & prostate cancer", "He FJ & MacGregor GA (2009) BMJ 339:b3657 — salt & blood pressure"] }, "5000168002450": { "name": "Cadbury Dairy Milk", "brand": "Mondelēz / Cadbury", "category": "Confectionery – Milk Chocolate", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cadbury_Dairy_Milk_chocolate_bar.jpg/220px-Cadbury_Dairy_Milk_chocolate_bar.jpg", "safety_score": 52, "safety_label": "MODERATE", "consumption": "OCCASIONAL", "health_summary": "Cadbury Dairy Milk is 56.5g sugar/100g — a full 45g bar = 25g sugar, meeting WHO's entire daily free sugar limit at once. At only 20% minimum cocoa, flavonoid benefit is limited compared to dark chocolate. Contains palm/shea vegetable fats with glycidyl ester concerns (EFSA).", "additives": [{ "name": "Sugar (56.5g/100g)", "status": "caution", "detail": "45g bar = 25g sugar. WHO recommends <25g/day free sugars. Ref: WHO 2015." }, { "name": "Cocoa Butter", "status": "safe", "detail": "Stearic acid (neutral LDL) and oleic acid." }, { "name": "Milk Solids", "status": "safe", "detail": "Calcium, protein. Dairy allergen." }, { "name": "Cocoa Mass (min 20%)", "status": "safe", "detail": "Flavonoids; limited benefit at 20% cocoa." }, { "name": "Vegetable Fats (Palm, Shea)", "status": "caution", "detail": "Palm oil: EFSA 2019 glycidyl ester concerns; high saturated fat." }, { "name": "Soy Lecithin (E322)", "status": "safe", "detail": "Emulsifier; GRAS. Soy allergen." }], "regulatory_approvals": ["UK FSA", "EFSA", "FDA", "FSSAI"], "safer_alternatives": [{ "name": "Dark chocolate 70–85% cocoa", "reason": "More flavonoids; less sugar; proven cardiovascular benefits." }, { "name": "Cocoa nibs", "reason": "Whole food cocoa; no added sugar; very high flavonoid content." }], "research_sources": ["WHO (2015) — free sugar guideline", "Hooper L. et al. (2012) Cochrane — flavonoids & cardiovascular outcomes", "EFSA CONTAM Panel (2018) — glycidyl esters"] }, "0041196840071": { "name": "Lay's Classic Potato Chips", "brand": "PepsiCo / Frito-Lay", "category": "Snack – Fried Potato Chips", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Lays-Potato-Chips-Classic.jpg/220px-Lays-Potato-Chips-Classic.jpg", "safety_score": 40, "safety_label": "CAUTION", "consumption": "OCCASIONAL", "health_summary": "Lay's chips are high in sodium (688mg/100g), saturated fat, and calories with minimal nutritional value. Frying generates acrylamide — IARC Group 2A probable carcinogen (Tareke et al. J Agric Food Chem 2002). NOVA Group 4 ultra-processed food. Regular consumption linked to weight gain and cardiovascular risk.", "additives": [{ "name": "Vegetable Oil (high-temperature frying)", "status": "caution", "detail": "Generates acrylamide (IARC Group 2A) and oxidised lipids. Ref: Tareke E. et al. J Agric Food Chem 2002." }, { "name": "Salt (688mg sodium/100g)", "status": "caution", "detail": "High sodium. 28g serving = 14% US DV sodium. Hypertension risk." }, { "name": "Acrylamide (processing contaminant)", "status": "caution", "detail": "IARC Group 2A probable carcinogen. Formed during high-temp frying." }], "regulatory_approvals": ["FDA", "EFSA", "UK FSA", "Health Canada"], "safer_alternatives": [{ "name": "Air-popped popcorn (unsalted)", "reason": "Whole grain; significantly lower fat and sodium." }, { "name": "Baked sweet potato chips (homemade)", "reason": "Lower acrylamide; Vit A; no added salt." }, { "name": "Raw vegetables with hummus", "reason": "Whole food; high fibre; protein from chickpeas." }], "research_sources": ["Tareke E. et al. (2002) J Agric Food Chem — acrylamide in fried foods", "IARC (1994) Monograph 60 — acrylamide carcinogenicity", "Sacks F.M. et al. (2001) NEJM — DASH-Sodium trial"] }, "5000159497480": { "name": "Heinz Baked Beans", "brand": "Kraft Heinz", "category": "Canned Food – Legumes", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Heinz_Baked_Beans.jpg/220px-Heinz_Baked_Beans.jpg", "safety_score": 80, "safety_label": "GOOD", "consumption": "DAILY", "health_summary": "Heinz Baked Beans are one of the most nutritious convenient foods available. Navy beans provide plant protein (5g/100g), soluble fibre (lowers LDL cholesterol), folate, iron, and potassium. Jenkins et al. (Arch Intern Med 2012) confirmed legumes improve glycaemic control in T2 diabetes. Main drawbacks: moderate added sugar (5g/100g) and sodium (400mg/100g).", "additives": [{ "name": "Navy Beans (51%)", "status": "safe", "detail": "Plant protein 5g/100g; soluble fibre; folate, potassium, iron. Ref: USDA FoodData Central." }, { "name": "Tomatoes (34%)", "status": "safe", "detail": "Lycopene source; antioxidant; cardiovascular benefit." }, { "name": "Sugar (5g/100g)", "status": "caution", "detail": "Moderate; within reasonable limits for this food type." }, { "name": "Salt (400mg sodium/100g)", "status": "caution", "detail": "Moderate; choose reduced-salt version if hypertensive." }, { "name": "Modified Cornflour", "status": "safe", "detail": "Thickener; GRAS." }], "regulatory_approvals": ["UK FSA", "EFSA", "FDA", "FSSAI"], "safer_alternatives": [{ "name": "Heinz Reduced Sugar & Salt Baked Beans", "reason": "25% less sugar and 40% less salt; same nutrition." }, { "name": "Home-cooked navy beans", "reason": "No added sugar or salt; identical nutritional benefits." }], "research_sources": ["Jenkins D.J. et al. (2012) Arch Intern Med — legumes & glycaemic control", "USDA FoodData Central — navy bean composition"] }, "4388860067018": { "name": "Lindt Excellence 85% Dark Chocolate", "brand": "Lindt & Sprüngli", "category": "Confectionery – Dark Chocolate", "image": "", "safety_score": 80, "safety_label": "GOOD", "consumption": "DAILY (1–2 squares)", "health_summary": "Lindt 85% dark chocolate is supported by strong clinical evidence for cardiovascular benefit. At 1–2 squares (20–25g/day): Ried et al. (BMJ 2017) meta-analysis found significant blood pressure reduction. High flavanol content (epicatechin) improves endothelial function and insulin sensitivity. Low sugar (14g/100g vs 56g in milk chocolate). Main caution: high in saturated fat and calories; consume in moderation.", "additives": [{ "name": "Cocoa Mass (85%)", "status": "safe", "detail": "High epicatechin flavanols: lowers blood pressure, improves endothelial function. Ref: Ried K. et al. (2017) BMJ — cocoa & blood pressure meta-analysis." }, { "name": "Cocoa Butter", "status": "safe", "detail": "Stearic acid (neutral LDL effect), oleic acid (cardioprotective)." }, { "name": "Sugar (14g/100g)", "status": "safe", "detail": "Much lower than milk chocolate (56g/100g). 2 squares = 3.5g sugar — well within WHO guidelines." }, { "name": "Vanilla Extract", "status": "safe", "detail": "Natural flavouring; GRAS." }, { "name": "Soy Lecithin (E322)", "status": "safe", "detail": "Emulsifier; GRAS. Soy allergen." }], "regulatory_approvals": ["EFSA", "FDA", "Health Canada", "FSANZ"], "safer_alternatives": [], "research_sources": ["Ried K. et al. (2017) BMJ 355:i6802 — cocoa & blood pressure meta-analysis", "Hooper L. et al. (2012) Cochrane — flavonoids & cardiovascular outcomes"] }, "0079100502479": { "name": "Quaker Old Fashioned Oats", "brand": "PepsiCo / Quaker", "category": "Breakfast – Rolled Oats", "image": "", "safety_score": 92, "safety_label": "EXCELLENT", "consumption": "DAILY", "health_summary": "Quaker Old Fashioned Rolled Oats are one of the healthiest breakfast foods available. Beta-glucan soluble fibre is FDA-approved for LDL cholesterol reduction (1997 health claim). GI ~55 — among the lowest of all breakfast cereals. A 40g serving provides 4g fibre (16% RDA), 5g protein. Zero added sugar, no preservatives, minimal processing. Dozens of clinical trials confirm cardiovascular benefit.", "additives": [{ "name": "100% Whole Grain Rolled Oats", "status": "safe", "detail": "Beta-glucan: FDA-approved LDL-lowering claim. GI ~55. Iron, Mg, Zn, Thiamin. Ref: Whitehead A. et al. (2014) Am J Clin Nutr." }], "regulatory_approvals": ["FDA", "EFSA", "Health Canada", "FSSAI", "FSANZ"], "safer_alternatives": [], "research_sources": ["FDA (1997) Oatmeal & coronary heart disease health claim", "Whitehead A. et al. (2014) Am J Clin Nutr — oat beta-glucan & LDL meta-analysis"] }, "5449000214911": { "name": "Sprite (Lemon-Lime)", "brand": "The Coca-Cola Company", "category": "Beverage – Carbonated Soft Drink", "image": "", "safety_score": 52, "safety_label": "MODERATE", "consumption": "OCCASIONAL", "health_summary": "Sprite is caffeine-free, which is a marginal benefit over cola. However it contains 26g sugar per 250ml serving (exceeding WHO's 25g/day limit) and citric acid which poses dental erosion risk. Similar ultra-processing concerns as other carbonated soft drinks.", "additives": [{ "name": "High Fructose Corn Syrup / Sugar (26g/250ml)", "status": "caution", "detail": "Exceeds WHO 25g/day free sugar limit per serving. T2 diabetes and obesity link." }, { "name": "Citric Acid (E330)", "status": "caution", "detail": "Dental enamel erosion at regular frequency. Ref: Lussi A. et al. (2012) Monographs in Oral Science." }, { "name": "Natural Lemon & Lime Flavours", "status": "safe", "detail": "GRAS; proprietary formula." }, { "name": "Carbon Dioxide", "status": "safe", "detail": "Inert carbonation gas." }], "regulatory_approvals": ["FDA", "EFSA", "FSSAI", "FSANZ"], "safer_alternatives": [{ "name": "Sparkling water with fresh lemon/lime", "reason": "Same refreshing citrus flavour; zero sugar; no additives." }, { "name": "Nimbu pani (fresh lime water, minimal sugar)", "reason": "Indian traditional; electrolytes; vitamin C; natural." }], "research_sources": ["WHO (2015) — free sugar guideline", "Lussi A. et al. (2012) Monographs in Oral Science — dental erosion"] }, "0023700047858": { "name": "Pringles Original", "brand": "Kellogg's", "category": "Snack – Stackable Potato Crisps", "image": "", "safety_score": 38, "safety_label": "HIGH CAUTION", "consumption": "OCCASIONAL", "health_summary": "Pringles contain only 42% potato (reconstituted from dried flakes). Very high sodium (680mg/100g), high saturated fat, and significant acrylamide from high-temperature processing. NOVA Group 4 ultra-processed food. The tube design encourages mindless overconsumption well beyond serving size.", "additives": [{ "name": "Dehydrated Potato / Wheat Starch (42% potato)", "status": "caution", "detail": "Reconstituted from dried flakes; high GI; generates acrylamide at high temp processing." }, { "name": "Vegetable Oil (high-temp frying)", "status": "caution", "detail": "Generates acrylamide (IARC Group 2A) and oxidised lipids." }, { "name": "Salt (680mg sodium/100g)", "status": "caution", "detail": "Very high. WHO sodium guideline 2000mg/day." }, { "name": "Acrylamide (processing contaminant)", "status": "caution", "detail": "IARC Group 2A. Forms at high temperatures from asparagine + sugars." }, { "name": "Emulsifiers (E471, E472e)", "status": "safe", "detail": "Mono and diglycerides; EFSA and FDA approved at normal use levels." }], "regulatory_approvals": ["FDA", "EFSA", "UK FSA", "FSSAI"], "safer_alternatives": [{ "name": "Air-popped popcorn (unsalted)", "reason": "Whole grain; 80% less fat and sodium." }, { "name": "Baked veggie chips (beetroot, kale)", "reason": "Lower acrylamide; more micronutrients." }], "research_sources": ["IARC (1994) Monograph 60 — acrylamide", "WHO (2012) Guideline: sodium intake", "EFSA (2015) Acrylamide in food — CONTAM Panel"] }, "8901058019427": { "name": "Maggi 2-Minute Noodles (Masala)", "brand": "Nestlé India", "category": "Snack – Instant Noodles", "image": "", "safety_score": 35, "safety_label": "HIGH CAUTION", "consumption": "OCCASIONAL", "health_summary": "Maggi Noodles are NOVA Group 4 ultra-processed food. A single 70g pack contains ~1040mg sodium (52% of WHO's 2000mg/day limit), refined maida with no fibre, negligible protein, and palm oil. In 2015 FSSAI ordered a recall after some samples showed lead exceeding limits (since resolved). The masala seasoning contains MSG, TBHQ, and artificial flavourings. Not suitable for daily consumption especially for children.", "additives": [{ "name": "Maida (Refined Wheat Flour)", "status": "caution", "detail": "High GI; no fibre; no bran or germ. Rapid blood glucose spike. Ref: Foster-Powell et al. Am J Clin Nutr 2002." }, { "name": "Sodium (1040mg/70g pack — 52% of WHO DRV)", "status": "caution", "detail": "Extremely high. WHO recommends <2000mg sodium/day. Ref: WHO Guideline 2012." }, { "name": "MSG (Monosodium Glutamate)", "status": "safe", "detail": "GRAS by FDA and FSSAI at normal culinary doses. No confirmed adverse effects in double-blind studies. Ref: FDA 2012." }, { "name": "TBHQ (E319 — Tertiary Butylhydroquinone)", "status": "caution", "detail": "Antioxidant preservative. Within ADI (0.7mg/kg bw/day EFSA), but cumulative intake from multiple processed foods is a concern." }, { "name": "Palm Oil (frying noodle cake)", "status": "caution", "detail": "High saturated fat; EFSA glycidyl ester concerns from refining." }, { "name": "Artificial Food Colours", "status": "caution", "detail": "Some variants contain Sunset Yellow (E110) and Tartrazine (E102), associated with hyperactivity in children (McCann et al. Lancet 2007)." }], "regulatory_approvals": ["FSSAI (India)", "Codex Alimentarius"], "safer_alternatives": [{ "name": "Whole wheat / multigrain noodles (homemade)", "reason": "Higher fibre; lower GI; no preservatives." }, { "name": "Dal (lentil soup)", "reason": "High plant protein; fibre; negligible sodium; nutrient-dense." }, { "name": "Poha (flattened rice) with vegetables", "reason": "Minimally processed; lower sodium; traditional Indian." }], "research_sources": ["WHO (2012) Guideline: sodium intake for adults", "McCann D. et al. (2007) Lancet — food colours & hyperactivity", "EFSA CONTAM Panel (2018) — TBHQ evaluation", "FSSAI (2015) Maggi recall notification"] }, "8901063052247": { "name": "Parle-G Original Glucose Biscuits", "brand": "Parle Products", "category": "Biscuit – Glucose / Sweet", "image": "", "safety_score": 48, "safety_label": "CAUTION", "consumption": "OCCASIONAL", "health_summary": "Parle-G is India's best-selling biscuit — a source of quick energy for millions. However it is primarily refined wheat (maida) and sugar (30g/100g) with a very high glycaemic index (~74). Regular daily consumption contributes significantly to added sugar intake and provides negligible fibre. One sleeve (100g) contains ~30g sugar — exceeding WHO's daily free sugar limit.", "additives": [{ "name": "Refined Wheat Flour (Maida)", "status": "caution", "detail": "High GI ~74; no fibre; stripped of nutrients. Rapid blood glucose spike." }, { "name": "Sugar (30g/100g)", "status": "caution", "detail": "One sleeve = 30g sugar, exceeding WHO 25g/day limit." }, { "name": "Glucose (Dextrose, 7g/100g)", "status": "caution", "detail": "Added pure glucose. Raises GI further. Not a health-positive ingredient despite name." }, { "name": "Vanaspati / Partially Hydrogenated Vegetable Oil", "status": "caution", "detail": "May contain residual trans fats. WHO calls for elimination of industrial trans fats (REPLACE initiative 2018)." }, { "name": "Invert Syrup", "status": "caution", "detail": "Additional sugar source; contributes to high sugar content." }, { "name": "Milk Solids", "status": "safe", "detail": "Calcium, protein; dairy allergen." }], "regulatory_approvals": ["FSSAI (India)"], "safer_alternatives": [{ "name": "Ragi (finger millet) cookies", "reason": "High calcium; lower GI; more fibre than maida-based biscuits." }, { "name": "Whole wheat crackers (low sugar)", "reason": "More fibre; lower glycaemic impact." }, { "name": "Roasted makhana (fox nuts)", "reason": "Low glycaemic; high protein; traditional Indian superfood." }], "research_sources": ["WHO (2015) Guideline on free sugars", "WHO REPLACE initiative (2018) — trans fat elimination", "Foster-Powell K. et al. (2002) Am J Clin Nutr — GI table"] }, "8901491103019": { "name": "Amul Butter (Salted)", "brand": "Amul (GCMMF)", "category": "Dairy – Butter", "image": "", "safety_score": 62, "safety_label": "GOOD", "consumption": "WEEKLY", "health_summary": "Amul Butter is a traditional dairy product made from pasteurised cream — a minimally processed food. Butter provides fat-soluble vitamins A, D, E, and K2. Pimpin et al. (PLOS ONE 2016) meta-analysis found no significant association between moderate butter consumption and cardiovascular disease or T2 diabetes. Main concern is high saturated fat content (50g/100g); WHO recommends replacing saturated fat with unsaturated fat. Moderate use is fine.", "additives": [{ "name": "Pasteurised Cream", "status": "safe", "detail": "Whole dairy ingredient; fat-soluble vitamins A, D, E, K2. Dairy allergen." }, { "name": "Salt (780mg sodium/100g)", "status": "caution", "detail": "Moderate sodium. 10g serving = 78mg — manageable. Use unsalted version for lower sodium." }, { "name": "Saturated Fat (50g/100g)", "status": "caution", "detail": "WHO recommends <10% energy from saturated fat. Ref: Pimpin L. et al. (2016) PLOS ONE." }], "regulatory_approvals": ["FSSAI (India)", "ISO 3976"], "safer_alternatives": [{ "name": "Amul Unsalted Butter", "reason": "Same nutrition; lower sodium." }, { "name": "Extra virgin olive oil", "reason": "High monounsaturated fat; proven cardiovascular benefit (PREDIMED trial NEJM 2013)." }, { "name": "Ghee (A2 desi cow, clarified)", "reason": "Butyrate-rich; traditional; lactose-free; good for Indian cooking." }], "research_sources": ["Pimpin L. et al. (2016) PLOS ONE — butter consumption & cardiovascular outcomes", "WHO (2018) Healthy diet fact sheet — saturated fat guidance", "PREDIMED trial (2013) NEJM — olive oil & cardiovascular risk"] }, "8901058850880": { "name": "Nestlé KitKat (India)", "brand": "Nestlé India", "category": "Confectionery – Chocolate Wafer Bar", "image": "", "safety_score": 44, "safety_label": "CAUTION", "consumption": "OCCASIONAL", "health_summary": "KitKat is a milk chocolate wafer bar with high sugar (55g/100g) and moderate fat. The Indian formulation uses cocoa butter and PGPR. At 2 fingers (20.7g), sugar content is 11.4g — nearly half the WHO daily limit in one snack. Contains TBHQ as an antioxidant preservative in the fat fraction.", "additives": [{ "name": "Sugar (55g/100g)", "status": "caution", "detail": "2-finger bar = 11.4g sugar. WHO daily limit 25g adults." }, { "name": "Wheat Flour (Wafer)", "status": "safe", "detail": "Refined wheat; gluten allergen." }, { "name": "Cocoa Solids (min 7%)", "status": "safe", "detail": "Low cocoa content; limited flavonoid benefit." }, { "name": "PGPR (E476)", "status": "safe", "detail": "Emulsifier replacing cocoa butter. EFSA evaluated as safe at normal use levels (2017)." }, { "name": "TBHQ (E319)", "status": "caution", "detail": "Antioxidant preservative. Within ADI, but cumulative intake from multiple processed foods is a concern." }, { "name": "Milk Solids / Whey", "status": "safe", "detail": "Dairy allergen; protein and calcium." }], "regulatory_approvals": ["FSSAI (India)", "EFSA", "FDA"], "safer_alternatives": [{ "name": "Dark chocolate 70%+ cocoa", "reason": "More flavonoids; 40% less sugar; proven heart benefit in moderation." }, { "name": "Roasted chana (chickpeas)", "reason": "Protein-rich; fibre; traditional Indian snack; no added sugar." }], "research_sources": ["WHO (2015) — free sugar guideline", "EFSA (2017) — PGPR safety opinion", "EFSA CONTAM Panel (2018) — TBHQ evaluation"] }, "8901764000139": { "name": "Britannia Good Day Cashew Cookies", "brand": "Britannia Industries", "category": "Biscuit – Butter Cookies", "image": "", "safety_score": 45, "safety_label": "CAUTION", "consumption": "OCCASIONAL", "health_summary": "Britannia Good Day biscuits are high in refined wheat (maida), sugar (28g/100g), and interesterified palm oil. Classified as ultra-processed food (NOVA Group 4). While they contain cashews (beneficial), the quantity is small relative to the sugar and refined flour content. High GI (~70) makes them unsuitable for daily consumption by people with diabetes or metabolic syndrome.", "additives": [{ "name": "Refined Wheat Flour (Maida)", "status": "caution", "detail": "High GI; no fibre; no bran or germ." }, { "name": "Sugar (28g/100g)", "status": "caution", "detail": "4 biscuits = ~14g sugar — more than half of WHO's daily 25g limit." }, { "name": "Interesterified Palm Oil", "status": "caution", "detail": "Replaces trans fats but glycidyl ester concerns from palm oil refining remain (EFSA 2018)." }, { "name": "Cashews", "status": "safe", "detail": "Healthy monounsaturated fats, magnesium, zinc. Beneficial component." }, { "name": "Invert Syrup / Liquid Glucose", "status": "caution", "detail": "Additional sugar source; contributes to high glycaemic load." }, { "name": "Raising Agents (E503ii, E500ii)", "status": "safe", "detail": "Ammonium and sodium bicarbonate; GRAS at baking levels." }], "regulatory_approvals": ["FSSAI (India)"], "safer_alternatives": [{ "name": "Homemade whole wheat cashew cookies", "reason": "Higher fibre; no preservatives; controlled sugar." }, { "name": "Mixed nuts (cashews, almonds, walnuts)", "reason": "Nutrient-dense; healthy fats; no added sugar." }], "research_sources": ["WHO (2015) — free sugar guideline", "EFSA CONTAM Panel (2018) — glycidyl esters in vegetable oils", "Monteiro C.A. et al. (2019) NOVA classification"] }, "8901526100013": { "name": "Haldiram's Aloo Bhujia", "brand": "Haldiram's", "category": "Snack – Namkeen (Savoury)", "image": "", "safety_score": 43, "safety_label": "CAUTION", "consumption": "OCCASIONAL", "health_summary": "Haldiram's Aloo Bhujia is made from gram flour (besan), potato, and spices — deep-fried in vegetable oil. While besan is a high-protein legume flour (beneficial), the deep-frying process generates acrylamide (IARC Group 2A) and the sodium content is very high (1100mg/100g — 55% of WHO daily limit). The oil used (typically palm or refined vegetable oil) has EFSA glycidyl ester concerns.", "additives": [{ "name": "Gram Flour (Besan)", "status": "safe", "detail": "Chickpea flour; high protein (22g/100g), fibre, iron. Beneficial ingredient." }, { "name": "Refined Vegetable Oil / Palm Oil (deep-frying)", "status": "caution", "detail": "High-temp frying generates acrylamide (IARC 2A) and oxidised lipids. EFSA glycidyl ester concerns for palm oil." }, { "name": "Salt (1100mg sodium/100g)", "status": "caution", "detail": "Very high. 100g = 55% of WHO's 2000mg/day sodium limit." }, { "name": "Acrylamide (processing contaminant)", "status": "caution", "detail": "Formed during deep-frying of starchy foods. IARC Group 2A probable carcinogen." }, { "name": "Spices (chilli, turmeric, cumin)", "status": "safe", "detail": "Natural spices; anti-inflammatory properties. No safety concerns." }], "regulatory_approvals": ["FSSAI (India)"], "safer_alternatives": [{ "name": "Roasted makhana (fox nuts)", "reason": "Low fat; high protein; low glycaemic; no deep frying." }, { "name": "Air-popped popcorn with spices", "reason": "Whole grain; significantly lower fat and sodium." }, { "name": "Baked besan chilla (chickpea pancake)", "reason": "Same protein from besan; no deep frying; fresh vegetables." }], "research_sources": ["WHO (2012) Guideline: sodium intake", "IARC Monograph 60 (1994) — acrylamide", "EFSA CONTAM Panel (2018) — glycidyl esters in vegetable oils"] }, "8901030830053": { "name": "Mother Dairy Fruit & Nut Yogurt", "brand": "Mother Dairy", "category": "Dairy – Flavoured Yogurt", "image": "", "safety_score": 65, "safety_label": "GOOD", "consumption": "WEEKLY", "health_summary": "Mother Dairy Fruit & Nut Yogurt provides live probiotic cultures (Lactobacillus acidophilus), calcium (180mg/serving), and protein (~6g/150g). Yogurt consumption is associated with reduced risk of T2 diabetes (Chen M. et al. BMJ 2014). Main concern is added sugar (~16g/150g serving) from fruit compote and glucose syrup.", "additives": [{ "name": "Pasteurised Toned Milk", "status": "safe", "detail": "Calcium, protein, B12. Dairy allergen." }, { "name": "Live Probiotic Cultures (Lactobacillus acidophilus)", "status": "safe", "detail": "Probiotic benefit; gut health. Ref: Marco M.L. et al. (2017) Curr Opin Biotechnol." }, { "name": "Added Sugar / Glucose Syrup (~16g/150g serving)", "status": "caution", "detail": "16g per serving = 64% of WHO's 25g/day free sugar limit." }, { "name": "Fruit Compote (Mango/Mixed Fruit)", "status": "safe", "detail": "Natural fruit; vitamins, natural fibre. Minimal concern." }, { "name": "Pectin (E440)", "status": "safe", "detail": "Natural gelling agent from fruit; soluble fibre; GRAS." }], "regulatory_approvals": ["FSSAI (India)", "AGMARK"], "safer_alternatives": [{ "name": "Plain dahi / curd", "reason": "Same probiotic benefits; zero added sugar." }, { "name": "Homemade dahi with fresh fruit", "reason": "Fresh probiotics; no added sugar; full control of ingredients." }], "research_sources": ["Chen M. et al. (2014) BMJ 347:f5001 — yogurt & T2 diabetes risk", "Marco M.L. et al. (2017) Curr Opin Biotechnol — health benefits of fermented foods", "WHO (2015) — free sugar guideline"] }, "8901764158521": { "name": "Britannia NutriChoice 5-Grain Biscuits", "brand": "Britannia Industries", "category": "Biscuit – Multigrain Health Cracker", "image": "", "safety_score": 68, "safety_label": "GOOD", "consumption": "WEEKLY", "health_summary": "NutriChoice 5-Grain is one of the better biscuit options in India, made with oats, wheat, ragi, corn, and barley. Contains 3g fibre/serving (12% of RDA). Lower sugar than most biscuits (~10g/100g). Still contains some refined wheat and palm oil. A significantly healthier choice than standard maida biscuits.", "additives": [{ "name": "Multigrain (Oats, Ragi, Corn, Barley, Wheat)", "status": "safe", "detail": "Oat beta-glucan lowers LDL. Ragi: high calcium. Combined fibre benefit." }, { "name": "Sugar (10g/100g)", "status": "safe", "detail": "Lower than most biscuits; manageable in typical 2–3 biscuit serving." }, { "name": "Palm Oil (Interesterified)", "status": "caution", "detail": "EFSA glycidyl ester concerns remain for palm oil; high saturated fat." }, { "name": "Oat Bran", "status": "safe", "detail": "Beta-glucan soluble fibre; FDA heart health claim." }, { "name": "Raising Agents (E500ii, E503ii)", "status": "safe", "detail": "Baking agents; GRAS." }], "regulatory_approvals": ["FSSAI (India)"], "safer_alternatives": [{ "name": "Plain ragi or oat crackers (no added sugar)", "reason": "Same grains; no palm oil; no added sugars." }, { "name": "Homemade oat cookies (jaggery-sweetened)", "reason": "No preservatives; lower GI jaggery sweetener." }], "research_sources": ["FDA (1997) Oatmeal heart health claim", "EFSA CONTAM Panel (2018) — glycidyl esters", "ICMR-NIN (2020) Dietary Guidelines for Indians"] }, "8901030574016": { "name": "Mother Dairy Full Cream Milk", "brand": "Mother Dairy", "category": "Dairy – Full Cream Milk (Pasteurised)", "image": "", "safety_score": 88, "safety_label": "SAFE", "consumption": "DAILY", "health_summary": "Full cream pasteurised milk is a nutrient-dense whole food providing calcium (120mg/100ml), high-quality protein (3.2g/100ml), B12, riboflavin, phosphorus, and fat-soluble vitamins A and D. No additives or preservatives. The ICMR-NIN and Dietary Guidelines for Indians recommend daily dairy consumption for all age groups.", "additives": [{ "name": "Whole Cow's Milk (pasteurised)", "status": "safe", "detail": "Complete nutrition: protein 3.2g/100ml, calcium 120mg/100ml, B12, Vit A & D. Dairy allergen." }, { "name": "Saturated Fat (3.5g/100ml)", "status": "safe", "detail": "At normal 200ml serving (7g sat fat), within WHO's <10% energy limit for most adults." }], "regulatory_approvals": ["FSSAI (India)", "AGMARK", "Bureau of Indian Standards (BIS)"], "safer_alternatives": [{ "name": "Low-fat / toned milk (1.5–3%)", "reason": "Same protein and calcium; lower saturated fat." }, { "name": "Fortified soy milk", "reason": "Lactose-free; comparable protein; suitable for vegans." }], "research_sources": ["ICMR-NIN (2020) Dietary Guidelines for Indians", "WHO (2018) Healthy diet fact sheet"] }, "8901319023102": { "name": "Amul Kool Koko Flavoured Milk", "brand": "Amul (GCMMF)", "category": "Dairy Beverage – Flavoured Milk", "image": "", "safety_score": 55, "safety_label": "MODERATE CAUTION", "consumption": "OCCASIONAL", "health_summary": "Amul Kool provides some calcium and protein from milk, but adds 22–25g sugar per 200ml serving — almost meeting the WHO daily free sugar limit in one drink. Contains artificial colours and flavours. While milk provides nutrients, the high added sugar and artificial additives make this far less beneficial than plain milk.", "additives": [{ "name": "Toned Milk", "status": "safe", "detail": "Calcium, protein, B12. Dairy allergen." }, { "name": "Sugar (22–25g/200ml serving)", "status": "caution", "detail": "One bottle = ~90% of WHO's 25g/day free sugar limit." }, { "name": "Cocoa Powder", "status": "safe", "detail": "Natural; antioxidant flavonoids; limited quantity." }, { "name": "Artificial Flavour", "status": "safe", "detail": "GRAS at normal use levels; FSSAI approved." }, { "name": "Carrageenan (E407)", "status": "caution", "detail": "Seaweed extract thickener. Some animal studies suggest gut inflammation at high doses. EFSA (2018) considers safe at food levels but notes uncertainty." }], "regulatory_approvals": ["FSSAI (India)", "AGMARK"], "safer_alternatives": [{ "name": "Plain Amul Toned Milk + cocoa powder (homemade)", "reason": "Same nutrients; control added sugar; fresh cocoa antioxidants." }, { "name": "Plain lassi (homemade, no sugar)", "reason": "Probiotic cultures; calcium; protein; zero added sugar." }], "research_sources": ["WHO (2015) — free sugar guideline", "EFSA (2018) — carrageenan re-evaluation", "ICMR-NIN (2020) Dietary Guidelines for Indians"] }, "8901058822148": { "name": "Maggi Masala Oats", "brand": "Nestlé India", "category": "Breakfast – Instant Oats", "image": "", "safety_score": 58, "safety_label": "MODERATE", "consumption": "WEEKLY", "health_summary": "Maggi Masala Oats is a better choice than regular Maggi Noodles — oats provide beta-glucan soluble fibre and lower GI (~55). However, the masala seasoning contributes 620mg sodium/pack and contains MSG, TBHQ, and artificial flavours. Net benefit over plain oats is negative — the seasoning negates some of the oat health benefits.", "additives": [{ "name": "Rolled Oats (60%)", "status": "safe", "detail": "Beta-glucan soluble fibre; GI ~55; lowers LDL. FDA heart health claim 1997." }, { "name": "Sodium (620mg/pack — 31% of WHO DRV)", "status": "caution", "detail": "Masala seasoning is very high in sodium. WHO recommends <2000mg/day." }, { "name": "MSG (Monosodium Glutamate)", "status": "safe", "detail": "GRAS by FDA and FSSAI; no confirmed adverse effects at culinary doses." }, { "name": "TBHQ (E319)", "status": "caution", "detail": "Antioxidant preservative in fat fraction. Within ADI but cumulative concern." }, { "name": "Spices & Vegetable Powders", "status": "safe", "detail": "Natural; minimal concern." }], "regulatory_approvals": ["FSSAI (India)"], "safer_alternatives": [{ "name": "Plain rolled oats + homemade masala", "reason": "Same oat benefit; zero preservatives; control sodium completely." }, { "name": "Upma (semolina/rava) with vegetables", "reason": "Traditional; lower processing; fresh vegetable nutrients." }], "research_sources": ["FDA (1997) Oatmeal heart health claim", "WHO (2012) Guideline: sodium intake", "EFSA (2018) — TBHQ evaluation"] }, "8901063162021": { "name": "Parle Hide & Seek Chocolate Chip Cookies", "brand": "Parle Products", "category": "Biscuit – Chocolate Chip Cookie", "image": "", "safety_score": 40, "safety_label": "CAUTION", "consumption": "OCCASIONAL", "health_summary": "Hide & Seek are indulgent chocolate chip cookies with high sugar (32g/100g), refined wheat, and palm oil. They contain TBHQ and artificial vanilla flavour. Despite the chocolate chip appeal, cocoa content is minimal. A NOVA Group 4 ultra-processed snack with no meaningful nutritional benefit. Occasional treat only.", "additives": [{ "name": "Refined Wheat Flour (Maida)", "status": "caution", "detail": "High GI; no fibre; stripped of nutrients." }, { "name": "Sugar (32g/100g)", "status": "caution", "detail": "3 biscuits ≈ 16g sugar — 64% of WHO 25g/day limit." }, { "name": "Palm Oil", "status": "caution", "detail": "EFSA 2018 glycidyl ester concerns; high saturated fat." }, { "name": "Chocolate Chips (Compound Chocolate)", "status": "safe", "detail": "Low cocoa content; minimal flavonoid benefit." }, { "name": "TBHQ (E319)", "status": "caution", "detail": "Antioxidant preservative; within ADI but cumulative concern from multiple processed foods." }, { "name": "Artificial Vanilla Flavour", "status": "safe", "detail": "GRAS at normal use levels." }], "regulatory_approvals": ["FSSAI (India)"], "safer_alternatives": [{ "name": "Homemade whole wheat chocolate chip cookies", "reason": "Fibre from whole wheat; controlled sugar; no preservatives." }, { "name": "Dark chocolate pieces (70%+) with nuts", "reason": "Real cocoa flavonoids; healthy fats; less sugar." }], "research_sources": ["WHO (2015) — free sugar guideline", "EFSA CONTAM Panel (2018) — glycidyl esters", "Monteiro C.A. et al. (2019) NOVA classification"] }, "8901058550139": { "name": "Nestlé Milo Energy Drink", "brand": "Nestlé India", "category": "Beverage – Malted Chocolate Drink", "image": "", "safety_score": 58, "safety_label": "MODERATE", "consumption": "WEEKLY", "health_summary": "Milo provides a useful combination of cocoa, malt extract, and milk with vitamins and minerals (B vitamins, calcium, iron, Vitamin D). Often marketed as a sports/energy drink for children. However a 200ml serving made with toned milk + 3 tsp Milo powder = ~25g sugar total. The high sugar from both the powder (50g/100g) and milk should be considered.", "additives": [{ "name": "Malt Extract (Wheat / Barley)", "status": "safe", "detail": "Natural malted grain; B-vitamins, energy. Contains gluten." }, { "name": "Sugar (50g/100g powder)", "status": "caution", "detail": "3 tsp powder = 7.5g sugar before milk. With toned milk, total per serving ~25g." }, { "name": "Cocoa Powder", "status": "safe", "detail": "Flavonoids; iron; natural antioxidant." }, { "name": "Skim Milk Powder", "status": "safe", "detail": "Calcium, protein, B12. Dairy allergen." }, { "name": "Vitamins & Minerals (B1, B2, B3, B6, B12, C, D, Calcium, Iron, Phosphorus)", "status": "safe", "detail": "Fortification; significant for iron supplementation in India (ICMR-NIN 2020)." }], "regulatory_approvals": ["FSSAI (India)", "Codex Alimentarius"], "safer_alternatives": [{ "name": "Plain hot cocoa with toned milk (unsweetened)", "reason": "Same cocoa antioxidants; zero added sugar; fresh preparation." }, { "name": "Ragi malt with milk (homemade)", "reason": "Traditional Indian; high calcium; iron; no added sugar." }], "research_sources": ["ICMR-NIN (2020) Dietary Guidelines for Indians — iron deficiency anaemia", "WHO (2015) — free sugar guideline", "Milo nutritional data (Nestlé India product sheet)"] } };
+
+        // ─── HELPERS ────────────────────────────────────────────────────────────────
+        function scoreClass(score) { return score >= 75 ? 'safe' : score >= 50 ? 'caution' : 'danger'; }
+        function consumptionColor(c) { c = (c || '').toLowerCase(); if (c.includes('daily')) return '#2D6B3C'; if (c.includes('week')) return '#C17A1A'; return '#C0392B'; }
+
+        // ─── SAMPLES GRID ───────────────────────────────────────────────────────────
+        function loadSamples() {
+            var grid = document.getElementById('samples-grid'); if (!grid) return;
+            var custom = {}; try { var raw = localStorage.getItem('purescan_custom_products'); if (raw) custom = JSON.parse(raw); } catch (e) { }
+            var merged = Object.assign({}, PRODUCT_DB, custom);
+            var barcodes = Object.keys(merged); grid.innerHTML = '';
+            barcodes.forEach(function (bc) {
+                var p = merged[bc]; if (!p || !p.name) return;
+                var score = Number(p.safety_score) || 0;
+                var cls = score >= 75 ? 'safe' : score >= 50 ? 'caution' : 'danger';
+                var card = document.createElement('div'); card.className = 'sample-card';
+                var bDiv = document.createElement('div'); bDiv.className = 'sample-barcode'; bDiv.textContent = bc;
+                var nDiv = document.createElement('div'); nDiv.className = 'sample-name'; nDiv.textContent = p.name;
+                var brDiv = document.createElement('div'); brDiv.className = 'sample-brand'; brDiv.textContent = p.brand || '';
+                var row = document.createElement('div'); row.className = 'sample-score-row';
+                var sc = document.createElement('span'); sc.className = 'sample-score status-' + cls; sc.textContent = score;
+                var lb = document.createElement('span'); lb.className = 'sample-label status-' + cls; lb.textContent = p.safety_label || '';
+                row.appendChild(sc); row.appendChild(lb);
+                card.appendChild(bDiv); card.appendChild(nDiv); card.appendChild(brDiv); card.appendChild(row);
+                card.onclick = (function (barcode) { return function () { loadProduct(barcode); }; })(bc);
+                grid.appendChild(card);
+            });
+            var countEl = document.getElementById('front-db-count');
+            if (countEl) countEl.textContent = barcodes.length + ' Products';
+        }
+
+        // ─── NAVIGATION ─────────────────────────────────────────────────────────────
+        function searchProduct() { const v = document.getElementById('barcode-input').value.trim(); if (!v) { showToast('Please enter a barcode'); return; } loadProduct(v); }
+        function goHome() {
+            document.getElementById('home-screen').style.display = 'block';
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('result-screen').innerHTML = '';
+            document.getElementById('loader').style.display = 'none';
+            window.speechSynthesis && window.speechSynthesis.cancel();
+        }
+        function loadProduct(barcode) {
+            document.getElementById('home-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+            window.scrollTo(0, 0);
+            var custom = {}; try { var raw = localStorage.getItem('purescan_custom_products'); if (raw) custom = JSON.parse(raw); } catch (e) { }
+            var merged = Object.assign({}, PRODUCT_DB, custom);
+            var product = merged[barcode];
+            document.getElementById('loader').style.display = 'none';
+            if (product) { renderResult({ found: true, product: product, barcode: barcode, isCustom: !!custom[barcode] }); }
+            else { renderNotFound(barcode); }
+        }
+
+        // ─── RENDER RESULT ───────────────────────────────────────────────────────────
+        function renderResult(data) {
+            const screen = document.getElementById('result-screen'); screen.style.display = 'block';
+            if (!data.found) { renderNotFound(data.barcode); return; }
+            const p = data.product; const cls = scoreClass(p.safety_score); const cColor = consumptionColor(p.consumption);
+            let addHTML = '';
+            (p.additives || []).forEach((a) => {
+                const sc = a.status === 'safe' ? 'safe' : (a.status === 'danger' ? 'danger' : 'caution');
+                const ico = a.status === 'safe' ? '✓' : (a.status === 'danger' ? '✕' : '!');
+                addHTML += `<div class="additive-item" onclick="toggleAdditive(this)"><div class="additive-status-icon bg-${sc}">${ico}</div><div class="additive-main"><div class="additive-name">${a.name}<span class="additive-badge bg-${sc}">${a.status}</span></div><div class="additive-detail">${a.detail}</div></div><div class="chevron">▼</div></div>`;
+            });
+            let altHTML = (p.safer_alternatives || []).map(a => `<div class="alt-item"><div class="alt-name">🌿 ${a.name}</div><div class="alt-reason">${a.reason}</div></div>`).join('');
+            if (!altHTML) altHTML = '<div style="padding:14px 16px;color:var(--text3);font-size:0.82rem;">No safer alternatives needed — this product is already a great choice!</div>';
+            let srcHTML = (p.research_sources || []).map(s => `<div class="source-item">${s}</div>`).join('');
+            if (!srcHTML) srcHTML = '<div style="padding:14px 16px;color:var(--text3);font-size:0.82rem;">Based on general food safety guidelines.</div>';
+            const approvals = (p.regulatory_approvals || []).map(a => `<span class="approval-chip">${a}</span>`).join('');
+            screen.innerHTML = `
+<div class="result-header"><button class="btn-back" onclick="goHome()">← Back</button><h3>Product Analysis</h3><div class="result-header-right"></div></div>
+<div class="product-card">
+  <div class="product-image-wrap">${p.image ? `<img src="${p.image}" alt="${p.name}" onerror="this.parentNode.innerHTML='<div class=product-image-placeholder>🛒</div>'">` : '<div class="product-image-placeholder">🛒</div>'}</div>
+  <div class="product-info">
+    <div class="product-name">${p.name}</div>
+    <div class="product-brand">${p.brand}</div>
+    <div class="product-category">${p.category}</div>
+    <div class="product-info-bottom">
+      <div style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--text3);">Barcode: ${data.barcode}</div>
+      <button class="btn-voice" id="voice-btn" onclick="speakSummary()" title="Listen to summary">🔊</button>
+    </div>
+  </div>
+</div>
+<div class="score-card"><div class="score-gauge score-${cls}"><div class="score-number status-${cls}">${p.safety_score}</div><div class="score-denom">/ 100</div></div><div class="score-badge badge-${cls}">${p.safety_label}</div><div class="score-label-text">Safety Score</div></div>
+<div class="consumption-card"><div class="consumption-icon">📅</div><div class="consumption-text"><h4>Recommended Consumption</h4><span class="consumption-badge" style="background:${cColor}22;color:${cColor};">${p.consumption}</span></div></div>
+<div class="info-card"><div class="card-header"><div class="card-header-icon">ℹ️</div><h3>Health Summary</h3></div><div class="card-body"><div class="health-summary-text">${p.health_summary}</div></div></div>
+<div class="info-card"><div class="card-header"><div class="card-header-icon">🧪</div><h3>Additives Analysis</h3></div>${addHTML || '<div style="padding:14px 16px;color:var(--text3);font-size:0.82rem;">No concerning additives found.</div>'}</div>
+<div class="info-card"><div class="card-header"><div class="card-header-icon">🏛️</div><h3>Regulatory Approvals</h3></div><div class="approval-list">${approvals || '<span style="color:var(--text3);font-size:0.82rem;">N/A</span>'}</div></div>
+<div class="info-card"><div class="card-header"><div class="card-header-icon">💚</div><h3>Safer Alternatives</h3></div>${altHTML}</div>
+<div class="info-card"><div class="card-header"><div class="card-header-icon">📚</div><h3>Research & Proof Sources</h3></div>${srcHTML}</div>
+<button class="btn-scan-another" onclick="goHome()">⊡ Scan Another Product</button>`;
+            window._currentProduct = p; window.scrollTo(0, 0);
+        }
+
+        function renderNotFound(barcode) {
+            const screen = document.getElementById('result-screen'); screen.style.display = 'block';
+            screen.innerHTML = `<div class="result-header"><button class="btn-back" onclick="goHome()">← Back</button><h3>Not Found</h3></div><div class="not-found"><div class="not-found-emoji">🔍</div><h3>Product Not Found</h3><p>Barcode <strong>${barcode}</strong> is not in our database.<br>Ask your admin to add it, or tap ← to go back and try another product.</p></div><button class="btn-scan-another" onclick="goHome()">← Try Sample Products</button>`;
+        }
+
+        function toggleAdditive(el) { el.classList.toggle('expanded'); }
+
+        // ─── VOICE GUIDE ─────────────────────────────────────────────────────────────
+        let isSpeaking = false;
+        function speakSummary() {
+            const p = window._currentProduct; if (!p) return;
+            const btn = document.getElementById('voice-btn');
+            if (isSpeaking) { window.speechSynthesis.cancel(); isSpeaking = false; btn.classList.remove('speaking'); btn.textContent = '🔊'; return; }
+            const cautionAdds = (p.additives || []).filter(a => a.status !== 'safe').map(a => a.name).join(', ');
+            const alts = (p.safer_alternatives || []).slice(0, 2).map(a => a.name).join(' and ');
+            const text = `Product: ${p.name} by ${p.brand}. Safety Score: ${p.safety_score} out of 100 — ${p.safety_label}. Recommended consumption: ${p.consumption}. ${p.health_summary} ${cautionAdds ? 'Additives requiring caution: ' + cautionAdds + '.' : 'All additives are considered safe.'} ${alts ? 'Safer alternatives include: ' + alts + '.' : ''}`;
+            const utt = new SpeechSynthesisUtterance(text); utt.rate = 0.92; utt.pitch = 1.0;
+            const voices = window.speechSynthesis.getVoices(); const enVoice = voices.find(v => v.lang.startsWith('en')); if (enVoice) utt.voice = enVoice;
+            utt.onstart = () => { isSpeaking = true; btn.classList.add('speaking'); btn.textContent = '⏹'; };
+            utt.onend = utt.onerror = () => { isSpeaking = false; btn.classList.remove('speaking'); btn.textContent = '🔊'; };
+            window.speechSynthesis.cancel(); window.speechSynthesis.speak(utt);
+        }
+
+        // ─── BARCODE SCANNER (Quagga) ────────────────────────────────────────────────
+        let quaggaRunning = false, activeTab = 'live';
+
+        function openScanner() {
+            document.getElementById('scanner-modal').classList.add('open');
+            document.getElementById('modal-barcode-input').value = '';
+            document.getElementById('upload-result').textContent = '';
+            switchTab('live');
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            if (tab !== 'live') stopLiveCamera();
+            document.getElementById('panel-live').style.display = tab === 'live' ? 'block' : 'none';
+            document.getElementById('panel-upload').style.display = tab === 'upload' ? 'block' : 'none';
+            document.getElementById('tab-live').style.background = tab === 'live' ? 'var(--green)' : '#222';
+            document.getElementById('tab-live').style.color = tab === 'live' ? '#fff' : '#aaa';
+            document.getElementById('tab-upload').style.background = tab === 'upload' ? 'var(--green)' : '#222';
+            document.getElementById('tab-upload').style.color = tab === 'upload' ? '#fff' : '#aaa';
+            if (tab === 'live') startLiveCamera();
+        }
+
+        function startLiveCamera() {
+            const statusDiv = document.getElementById('cam-status');
+            const statusText = document.getElementById('cam-status-text');
+            const retryBtn = document.getElementById('btn-retry-cam');
+            statusDiv.style.display = 'flex';
+            statusDiv.style.background = 'rgba(0,0,0,0.82)';
+            statusText.textContent = 'Starting camera…';
+            retryBtn.style.display = 'none';
+
+            const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+            if (!isSecure) {
+                statusText.innerHTML = '⚠️ Camera requires HTTPS.<br><br>Use the <strong>Upload Image</strong> tab instead.';
+                setTimeout(() => switchTab('upload'), 2200);
+                return;
+            }
+
+            stopLiveCamera();
+
+            Quagga.init({
+                inputStream: {
+                    name: 'Live',
+                    type: 'LiveStream',
+                    target: document.getElementById('panel-live'),
+                    constraints: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    }
+                },
+                locator: { patchSize: 'medium', halfSample: true },
+                numOfWorkers: navigator.hardwareConcurrency || 2,
+                decoder: {
+                    readers: ['ean_reader', 'ean_8_reader', 'code_128_reader', 'upc_reader', 'upc_e_reader', 'code_39_reader']
+                },
+                locate: true
+            }, function (err) {
+                if (err) {
+                    let msg = '❌ Camera error: ' + (err.message || err);
+                    if (err.name === 'NotAllowedError' || (err.message && err.message.includes('ermission')))
+                        msg = '🔒 Camera permission denied.<br>Please allow camera access and retry, or use the Upload tab.';
+                    else if (err.name === 'NotFoundError')
+                        msg = '📵 No camera found on this device.';
+                    else if (err.name === 'NotReadableError')
+                        msg = '📷 Camera is in use by another app.';
+                    statusText.innerHTML = msg;
+                    retryBtn.style.display = 'block';
+                    return;
+                }
+                // Camera started — hide status overlay
+                statusDiv.style.display = 'none';
+                Quagga.start();
+                quaggaRunning = true;
+            });
+
+            Quagga.offDetected();
+            Quagga.onDetected(function (result) {
+                const code = result && result.codeResult && result.codeResult.code;
+                if (!code || code.length < 6) return;
+                // Flash green feedback
+                statusDiv.style.display = 'flex';
+                statusDiv.style.background = 'rgba(45,107,60,0.7)';
+                statusText.innerHTML = '✅ Scanned: <strong style="font-family:monospace;">' + code + '</strong>';
+                setTimeout(function () { closeScanner(); loadProduct(code); }, 600);
+            });
+        }
+
+        function stopLiveCamera() {
+            if (quaggaRunning) {
+                try { Quagga.offDetected(); Quagga.stop(); } catch (e) { }
+                quaggaRunning = false;
+            }
+        }
+
+        function closeScanner() {
+            document.getElementById('scanner-modal').classList.remove('open');
+            stopLiveCamera();
+        }
+
+        // ─── UPLOAD IMAGE DECODE (Quagga) ────────────────────────────────────────────
+        function decodeUploadedImage(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const resultDiv = document.getElementById('upload-result');
+            resultDiv.textContent = '⏳ Scanning image for barcode…'; resultDiv.style.color = '#aaa';
+            const url = URL.createObjectURL(file);
+            Quagga.decodeSingle({
+                decoder: {
+                    readers: ['ean_reader', 'ean_8_reader', 'code_128_reader', 'upc_reader', 'upc_e_reader', 'code_39_reader']
+                },
+                locate: true,
+                src: url
+            }, function (result) {
+                URL.revokeObjectURL(url);
+                if (result && result.codeResult && result.codeResult.code) {
+                    const code = result.codeResult.code;
+                    resultDiv.innerHTML = '✅ Found: <strong>' + code + '</strong>';
+                    resultDiv.style.color = '#6BAE7A';
+                    setTimeout(function () { closeScanner(); loadProduct(code); }, 800);
+                } else {
+                    resultDiv.innerHTML = '❌ No barcode detected.<br><small style="color:#888">Try a clearer, well-lit photo — or type the barcode below.</small>';
+                    resultDiv.style.color = '#ff7b7b';
+                    document.getElementById('modal-barcode-input').focus();
+                }
+            });
+            event.target.value = '';
+        }
+
+        function showToast(msg, dur = 2800) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), dur); }
+
+        // ══════════════════════════════════════════════════════════════════
+        // ADMIN PANEL
+        // ══════════════════════════════════════════════════════════════════
+        const STORAGE_KEY = 'purescan_custom_products';
+        function loadCustomDB() { try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; } }
+        function saveCustomDB(db) { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+
+        // ─── ADMIN AUTH ───────────────────────────────────────────────────
+        const ADMIN_HASH = "3029193219ccbcfa77f386a49d4ae3edc7ce5672177a8436b1849899946ff9cf";
+        let loginAttempts = 0; const MAX_ATTEMPTS = 5; let lockedOut = false, lockoutEndTime = 0, secretTapCount = 0, secretTapTimer = null, adminUnlocked = false;
+        function handleSecretTap() { secretTapCount++; clearTimeout(secretTapTimer); if (secretTapCount >= 3) { secretTapCount = 0; openLoginModal(); } else { secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 600); } }
+        async function sha256(message) { const msgBuffer = new TextEncoder().encode(message); const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer); return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join(''); }
+        function openLoginModal() { if (adminUnlocked) { openAdminPanel(); return; } if (lockedOut && Date.now() < lockoutEndTime) { showLockoutUI(); return; } lockedOut = false; document.getElementById('login-modal').classList.add('open'); document.getElementById('pw-input').value = ''; document.getElementById('pw-error').textContent = ''; document.getElementById('pw-attempts').textContent = ''; document.getElementById('lockout-msg').style.display = 'none'; document.getElementById('btn-login').disabled = false; setTimeout(() => document.getElementById('pw-input').focus(), 150); }
+        async function attemptLogin() {
+            if (lockedOut && Date.now() < lockoutEndTime) { showLockoutUI(); return; }
+            const input = document.getElementById('pw-input').value; if (!input) { showPwError('Please enter a password'); return; }
+            const hash = await sha256(input);
+            if (hash === (window._adminHash || ADMIN_HASH)) { loginAttempts = 0; adminUnlocked = true; document.getElementById('login-modal').classList.remove('open'); document.getElementById('pw-input').value = ''; openAdminPanel(); showToast('✅ Admin access granted', 2000); }
+            else { loginAttempts++; const remaining = MAX_ATTEMPTS - loginAttempts; document.getElementById('pw-input').classList.add('shake'); setTimeout(() => document.getElementById('pw-input').classList.remove('shake'), 400); document.getElementById('pw-input').value = ''; if (loginAttempts >= MAX_ATTEMPTS) { lockedOut = true; lockoutEndTime = Date.now() + 30000; loginAttempts = 0; showLockoutUI(); } else { showPwError('Incorrect password'); document.getElementById('pw-attempts').textContent = remaining + ' attempt' + (remaining === 1 ? '' : 's') + ' remaining'; } }
+        }
+        function showPwError(msg) { document.getElementById('pw-error').textContent = msg; }
+        function showLockoutUI() { document.getElementById('btn-login').disabled = true; document.getElementById('lockout-msg').style.display = 'block'; const interval = setInterval(() => { const remaining = Math.max(0, Math.ceil((lockoutEndTime - Date.now()) / 1000)); document.getElementById('lockout-timer').textContent = remaining; if (remaining <= 0) { clearInterval(interval); lockedOut = false; document.getElementById('lockout-msg').style.display = 'none'; document.getElementById('btn-login').disabled = false; document.getElementById('pw-attempts').textContent = ''; } }, 1000); }
+        function togglePwVisibility() { const inp = document.getElementById('pw-input'), btn = document.getElementById('pw-toggle'); if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; } else { inp.type = 'password'; btn.textContent = '👁'; } }
+        function cancelLogin() { document.getElementById('login-modal').classList.remove('open'); document.getElementById('pw-input').value = ''; document.getElementById('pw-error').textContent = ''; }
+        function openAdminPanel() { document.getElementById('admin-overlay').classList.add('open'); switchAdminTab('add'); resetAdminForm(); }
+        function logoutAdmin() { adminUnlocked = false; closeAdmin(); showToast('Logged out of admin panel', 2000); }
+        function closeAdmin() { document.getElementById('admin-overlay').classList.remove('open'); }
+        document.getElementById('admin-overlay').addEventListener('click', function (e) { if (e.target === this) closeAdmin(); });
+        function switchAdminTab(tab) { ['add', 'list', 'import'].forEach(t => { document.getElementById('admin-' + t).style.display = t === tab ? 'block' : 'none'; document.getElementById('tab-' + t).classList.toggle('active', t === tab); }); if (tab === 'list') renderProductList(); }
+        function updateScorePreview() { const v = parseInt(document.getElementById('f-score').value); const prev = document.getElementById('score-preview'); if (isNaN(v) || v < 0 || v > 100) { prev.style.display = 'none'; return; } const cls = v >= 75 ? 'safe' : v >= 50 ? 'caution' : 'danger'; const emoji = v >= 75 ? '🟢' : v >= 50 ? '🟡' : '🔴'; const label = v >= 90 ? 'EXCELLENT' : v >= 75 ? 'SAFE' : v >= 65 ? 'GOOD' : v >= 55 ? 'MODERATE' : v >= 45 ? 'MODERATE CAUTION' : v >= 35 ? 'CAUTION' : 'HIGH CAUTION'; prev.style.display = 'flex'; prev.innerHTML = `${emoji} <strong class="status-${cls}">${v}/100</strong> <span style="color:var(--text3)">→ Suggested label:</span> <strong class="status-${cls}">${label}</strong>`; document.getElementById('f-label').value = label; }
+        function addAdditiveRow(name = '', status = 'safe', detail = '') { const c = document.getElementById('additives-container'); const wrap = document.createElement('div'); wrap.className = 'additive-row'; wrap.innerHTML = `<input class="form-input" placeholder="Additive name e.g. Aspartame (E951)" value="${escHtml(name)}" data-field="add-name" style="font-size:0.82rem;"><select class="form-select" data-field="add-status" style="font-size:0.82rem;"><option value="safe" ${status === 'safe' ? 'selected' : ''}>✅ Safe</option><option value="caution" ${status === 'caution' ? 'selected' : ''}>⚠️ Caution</option><option value="danger" ${status === 'danger' ? 'selected' : ''}>🚫 Danger</option></select><button class="btn-del-row" onclick="this.parentNode.nextSibling.remove();this.parentNode.remove()">✕</button>`; const dw = document.createElement('div'); dw.className = 'additive-row-detail'; dw.innerHTML = `<input class="form-input" placeholder="Detail / research note (optional)" value="${escHtml(detail)}" data-field="add-detail" style="font-size:0.78rem;color:var(--text2);">`; c.appendChild(wrap); c.appendChild(dw); }
+        function addAltRow(name = '', reason = '') { const c = document.getElementById('alts-container'); const div = document.createElement('div'); div.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 28px;gap:6px;margin-bottom:6px;'; div.innerHTML = `<input class="form-input" placeholder="Alternative name" value="${escHtml(name)}" data-field="alt-name" style="font-size:0.82rem;"><input class="form-input" placeholder="Why it's better" value="${escHtml(reason)}" data-field="alt-reason" style="font-size:0.82rem;"><button class="btn-del-row" onclick="this.parentNode.remove()">✕</button>`; c.appendChild(div); }
+        function addSourceRow(src = '') { const c = document.getElementById('sources-container'); const div = document.createElement('div'); div.style.cssText = 'display:grid;grid-template-columns:1fr 28px;gap:6px;margin-bottom:6px;'; div.innerHTML = `<input class="form-input" placeholder="e.g. WHO (2015) Guideline on sugar intake" value="${escHtml(src)}" data-field="src" style="font-size:0.82rem;"><button class="btn-del-row" onclick="this.parentNode.remove()">✕</button>`; c.appendChild(div); }
+        function escHtml(s) { return (s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+        function resetAdminForm(p, origBarcode) { document.getElementById('edit-barcode-orig').value = origBarcode || ''; var fbEl = document.getElementById('f-barcode'); fbEl.readOnly = false; fbEl.style.opacity = '1'; fbEl.value = p ? origBarcode : ''; document.getElementById('f-name').value = p ? p.name : ''; document.getElementById('f-brand').value = p ? p.brand : ''; document.getElementById('f-category').value = p ? (p.category || '') : ''; document.getElementById('f-score').value = p ? p.safety_score : ''; document.getElementById('f-label').value = p ? p.safety_label : 'GOOD'; document.getElementById('f-consumption').value = p ? p.consumption : 'WEEKLY'; document.getElementById('f-summary').value = p ? p.health_summary : ''; document.getElementById('f-image').value = p ? (p.image || '') : ''; document.getElementById('f-approvals').value = p ? (p.regulatory_approvals || []).join(', ') : ''; document.getElementById('additives-container').innerHTML = ''; document.getElementById('alts-container').innerHTML = ''; document.getElementById('sources-container').innerHTML = ''; document.getElementById('score-preview').style.display = 'none'; document.getElementById('btn-save').textContent = p ? '✏️ Update Product' : '💾 Save Product to Database'; if (p) { (p.additives || []).forEach(a => addAdditiveRow(a.name, a.status, a.detail)); (p.safer_alternatives || []).forEach(a => addAltRow(a.name, a.reason)); (p.research_sources || []).forEach(s => addSourceRow(s)); updateScorePreview(); } }
+        function saveProduct() { const barcode = document.getElementById('f-barcode').value.trim(), name = document.getElementById('f-name').value.trim(), brand = document.getElementById('f-brand').value.trim(), scoreStr = document.getElementById('f-score').value.trim(), summary = document.getElementById('f-summary').value.trim(); if (!barcode || !name || !brand || !scoreStr || !summary) { showToast('⚠️ Please fill in all required fields (*)'); return; } const score = parseInt(scoreStr); if (isNaN(score) || score < 0 || score > 100) { showToast('⚠️ Safety score must be 0–100'); return; } if (!/^\d{6,14}$/.test(barcode)) { showToast('⚠️ Barcode must be 6–14 digits'); return; } const addRows = document.getElementById('additives-container').querySelectorAll('.additive-row'); const additives = []; addRows.forEach(row => { const nm = row.querySelector('[data-field="add-name"]').value.trim(), st = row.querySelector('[data-field="add-status"]').value, det = row.nextSibling?.querySelector('[data-field="add-detail"]')?.value.trim() || ''; if (nm) additives.push({ name: nm, status: st, detail: det }); }); const altC = document.getElementById('alts-container').querySelectorAll('[data-field="alt-name"]'), altR = document.getElementById('alts-container').querySelectorAll('[data-field="alt-reason"]'); const safer_alternatives = []; altC.forEach((el, i) => { if (el.value.trim()) safer_alternatives.push({ name: el.value.trim(), reason: altR[i]?.value.trim() || '' }); }); const research_sources = Array.from(document.getElementById('sources-container').querySelectorAll('[data-field="src"]')).map(el => el.value.trim()).filter(Boolean); const approvals_raw = document.getElementById('f-approvals').value.trim(); const regulatory_approvals = approvals_raw ? approvals_raw.split(',').map(s => s.trim()).filter(Boolean) : []; const product = { name, brand, category: document.getElementById('f-category').value.trim() || 'Food Product', image: document.getElementById('f-image').value.trim() || '', safety_score: score, safety_label: document.getElementById('f-label').value, consumption: document.getElementById('f-consumption').value, health_summary: summary, additives, safer_alternatives, research_sources, regulatory_approvals, _custom: true, _added: new Date().toISOString() }; const origBarcode = document.getElementById('edit-barcode-orig').value; const db = loadCustomDB(); if (origBarcode && origBarcode !== barcode) delete db[origBarcode]; const isBuiltIn = !!PRODUCT_DB[barcode], isEditing = !!origBarcode; db[barcode] = product; saveCustomDB(db); loadSamples(); const msg = isEditing ? `✅ "${name}" updated!` : isBuiltIn ? `✅ "${name}" overrides built-in entry` : `✅ "${name}" added to database!`; showToast(msg, 3000); switchAdminTab('list'); resetAdminForm(); }
+
+        function renderProductList() {
+            const custom = loadCustomDB();
+            const wrap = document.getElementById('products-list-wrap');
+            const customKeys = Object.keys(custom).sort((a, b) => custom[a].name.localeCompare(custom[b].name));
+            const builtInKeys = Object.keys(PRODUCT_DB).sort((a, b) => PRODUCT_DB[a].name.localeCompare(PRODUCT_DB[b].name));
+            const total = customKeys.length + builtInKeys.length;
+            const elT = document.getElementById('admin-count-total');
+            const elC = document.getElementById('admin-count-custom');
+            const elB = document.getElementById('admin-count-builtin');
+            if (elT) elT.textContent = '📦 ' + total + ' Total';
+            if (elC) elC.textContent = '✏️ ' + customKeys.length + ' Custom';
+            if (elB) elB.textContent = '🔒 ' + builtInKeys.length + ' Built-in';
+
+            let html = '<div style="background:var(--green);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:700;font-family:\'Playfair Display\',serif;">📦 Database</span><span style="font-size:0.82rem;opacity:0.85;">' + total + ' products total</span></div>';
+            html += '<div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);"><div style="padding:12px;text-align:center;border-right:1px solid var(--border);"><div style="font-size:1.4rem;font-weight:700;color:var(--green);">' + customKeys.length + '</div><div style="font-size:0.7rem;color:var(--text3);">Custom</div></div><div style="padding:12px;text-align:center;"><div style="font-size:1.4rem;font-weight:700;color:var(--green2);">' + builtInKeys.length + '</div><div style="font-size:0.7rem;color:var(--text3);">Built-in</div></div></div>';
+
+            // Custom products
+            html += '<div class="section-divider">✏️ Custom Products (' + customKeys.length + ')</div>';
+            if (customKeys.length === 0) {
+                html += '<div style="padding:14px;text-align:center;color:var(--text3);font-size:0.82rem;">No custom products yet. Use "Add Product" to add one.</div>';
+            } else {
+                html += '<div class="products-list">';
+                customKeys.forEach(bc => {
+                    const p = custom[bc], sc = p.safety_score;
+                    const cls = sc >= 75 ? 'safe' : sc >= 50 ? 'caution' : 'danger';
+                    const bg = sc >= 75 ? '#2D6B3C' : sc >= 50 ? '#C17A1A' : '#C0392B';
+                    html += '<div class="product-row"><div class="pr-badge" style="background:' + bg + '">' + sc + '</div><div class="pr-info"><div class="pr-name">' + escHtml(p.name) + '<span class="pr-tag bg-' + cls + '">' + p.safety_label + '</span></div><div class="pr-barcode">' + escHtml(p.brand) + ' · ' + bc + '</div></div><div class="pr-actions"><button class="btn-edit" onclick="editProduct(\'' + bc + '\')" title="Edit">✏️</button><button class="btn-del" onclick="deleteProduct(\'' + bc + '\',\'' + escHtml(p.name) + '\')" title="Delete">🗑️</button></div></div>';
+                });
+                html += '</div>';
+            }
+
+            // Built-in products
+            html += '<div class="section-divider">🔒 Built-in Products (' + builtInKeys.length + ') — tap ✏️ to edit</div><div class="products-list">';
+            builtInKeys.forEach(bc => {
+                const p = PRODUCT_DB[bc], sc = p.safety_score;
+                const cls = sc >= 75 ? 'safe' : sc >= 50 ? 'caution' : 'danger';
+                const bg = sc >= 75 ? '#2D6B3C' : sc >= 50 ? '#C17A1A' : '#C0392B';
+                const isEdited = !!custom[bc];
+                html += '<div class="product-row"><div class="pr-badge" style="background:' + bg + '">' + sc + '</div><div class="pr-info"><div class="pr-name">' + escHtml(p.name) + (isEdited ? '<span style="background:#C17A1A;color:#fff;font-size:0.6rem;padding:1px 5px;border-radius:4px;margin-left:4px;">EDITED</span>' : '') + '</div><div class="pr-barcode">' + escHtml(p.brand) + ' · ' + bc + '</div></div><div class="pr-actions"><button class="btn-edit" onclick="editBuiltIn(\'' + bc + '\')" title="Edit" style="background:var(--green);color:#fff;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:0.72rem;">✏️ Edit</button></div></div>';
+            });
+            html += '</div>';
+            wrap.innerHTML = html;
+        }
+
+        function editProduct(barcode) { const db = loadCustomDB(), p = db[barcode]; if (!p) return; switchAdminTab('add'); resetAdminForm(p, barcode); document.getElementById('admin-add').scrollTop = 0; showToast('Editing: ' + p.name); }
+        function editBuiltIn(barcode) {
+            const p = PRODUCT_DB[barcode]; if (!p) return;
+            const custom = loadCustomDB(); const existing = custom[barcode] || p;
+            switchAdminTab('add'); resetAdminForm(existing, barcode);
+            document.getElementById('f-barcode').value = barcode;
+            document.getElementById('edit-barcode-orig').value = barcode;
+            document.getElementById('f-barcode').readOnly = true;
+            document.getElementById('f-barcode').style.opacity = '0.6';
+            document.getElementById('btn-save').textContent = '✏️ Save Changes';
+            document.getElementById('admin-add').scrollTop = 0;
+            showToast('✏️ Editing: ' + p.name);
+        }
+        function deleteProduct(barcode, name) { if (!confirm(`Delete "${name}" from your custom database?`)) return; const db = loadCustomDB(); delete db[barcode]; saveCustomDB(db); loadSamples(); renderProductList(); showToast('🗑️ Deleted: ' + name); }
+        function clearAllCustom() { if (!confirm('Delete ALL custom products? This cannot be undone.')) return; localStorage.removeItem(STORAGE_KEY); loadSamples(); renderProductList(); showToast('All custom products deleted'); }
+        function exportProducts() { const db = loadCustomDB(); if (Object.keys(db).length === 0) { showToast('No custom products to export'); return; } const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'purescan_custom_products.json'; a.click(); showToast('✅ Exported ' + Object.keys(db).length + ' products'); }
+        function importProducts(event) { const file = event.target.files[0]; if (!file) return; const status = document.getElementById('import-status'); status.textContent = 'Reading file...'; const reader = new FileReader(); reader.onload = function (e) { try { const incoming = JSON.parse(e.target.result); if (typeof incoming !== 'object') throw new Error('Invalid format'); const db = loadCustomDB(); let count = 0; Object.entries(incoming).forEach(([bc, p]) => { if (p.name && p.brand && p.safety_score !== undefined) { db[bc] = p; count++; } }); saveCustomDB(db); loadSamples(); status.innerHTML = `<span style="color:var(--green)">✅ Imported ${count} products successfully</span>`; showToast('Imported ' + count + ' products'); } catch (err) { status.innerHTML = `<span style="color:var(--red)">❌ Invalid file: ${err.message}</span>`; } }; reader.readAsText(file); event.target.value = ''; }
+        async function changeAdminPassword() { const np = document.getElementById('new-pw-input').value, cp = document.getElementById('confirm-pw-input').value, msg = document.getElementById('pw-change-msg'); if (np.length < 8) { msg.innerHTML = '<span style="color:var(--red)">Password must be at least 8 characters</span>'; return; } if (np !== cp) { msg.innerHTML = '<span style="color:var(--red)">Passwords do not match</span>'; return; } const hash = await sha256(np); localStorage.setItem('purescan_admin_hash', hash); document.getElementById('new-pw-input').value = ''; document.getElementById('confirm-pw-input').value = ''; msg.innerHTML = '<span style="color:var(--green)">✅ Password changed successfully!</span>'; showToast('✅ Admin password updated'); }
+        (function loadStoredHash() { const stored = localStorage.getItem('purescan_admin_hash'); window._adminHash = stored || ADMIN_HASH; })();
+
+        window.speechSynthesis && window.speechSynthesis.getVoices();
+        loadSamples();
+    </script>
+
+    <!-- ══ ADMIN LOGIN MODAL ══ -->
+    <div id="login-modal">
+        <div class="login-box">
+            <div class="login-top">
+                <span class="login-lock">🔒</span>
+                <h3>Admin Access</h3>
+                <p>Enter the admin password to continue</p>
+            </div>
+            <div class="login-body">
+                <label class="pw-label">Password</label>
+                <div class="pw-wrap">
+                    <input class="pw-input" id="pw-input" type="password" placeholder="••••••••"
+                        onkeydown="if(event.key==='Enter')attemptLogin()" autocomplete="current-password">
+                    <button class="pw-toggle" id="pw-toggle" onclick="togglePwVisibility()" type="button">👁</button>
+                </div>
+                <div class="pw-error" id="pw-error"></div>
+                <div class="pw-attempts" id="pw-attempts"></div>
+                <div class="lockout-msg" id="lockout-msg">🔒 Too many failed attempts. Please wait <span
+                        id="lockout-timer">30</span>s.</div>
+                <button class="btn-login" id="btn-login" onclick="attemptLogin()">Unlock Admin Panel</button>
+                <button class="btn-cancel-login" onclick="cancelLogin()">Cancel</button>
+                <div class="login-hint">Triple-tap the logo area to open this dialog</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ ADMIN PANEL OVERLAY ══ -->
+    <div id="admin-overlay">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <div>
+                    <h2>⚙️ Admin Panel</h2>
+                    <p>Add, edit & manage all products in your database</p>
+                    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+                        <span id="admin-count-total"
+                            style="background:rgba(255,255,255,0.2);color:#fff;font-size:0.68rem;font-weight:600;padding:2px 8px;border-radius:10px;font-family:'DM Sans',sans-serif;"></span>
+                        <span id="admin-count-custom"
+                            style="background:rgba(107,174,122,0.4);color:#fff;font-size:0.68rem;font-weight:600;padding:2px 8px;border-radius:10px;font-family:'DM Sans',sans-serif;"></span>
+                        <span id="admin-count-builtin"
+                            style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:0.68rem;font-weight:600;padding:2px 8px;border-radius:10px;font-family:'DM Sans',sans-serif;"></span>
+                    </div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                    <button onclick="logoutAdmin()"
+                        style="background:rgba(255,255,255,0.12);border:none;color:rgba(255,255,255,0.8);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:0.72rem;font-family:'DM Sans',sans-serif;">🔒
+                        Logout</button>
+                    <button class="btn-close-admin" onclick="closeAdmin()">✕</button>
+                </div>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" id="tab-add" onclick="switchAdminTab('add')">➕ Add Product</button>
+                <button class="admin-tab" id="tab-list" onclick="switchAdminTab('list')">📋 My Products</button>
+                <button class="admin-tab" id="tab-import" onclick="switchAdminTab('import')">📤 Import/Export</button>
+            </div>
+            <div id="admin-add" class="admin-body">
+                <input type="hidden" id="edit-barcode-orig">
+                <div class="form-group"><label class="form-label">Barcode <span>*</span></label><input
+                        class="form-input" id="f-barcode" placeholder="e.g. 8901058019427" maxlength="14"></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Product Name <span>*</span></label><input
+                            class="form-input" id="f-name" placeholder="e.g. Maggi Noodles"></div>
+                    <div class="form-group"><label class="form-label">Brand <span>*</span></label><input
+                            class="form-input" id="f-brand" placeholder="e.g. Nestlé"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Category</label><input class="form-input"
+                        id="f-category" placeholder="e.g. Snack – Instant Noodles"></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Safety Score <span>*</span> (0–100)</label><input
+                            class="form-input" id="f-score" type="number" min="0" max="100" placeholder="0–100"
+                            oninput="updateScorePreview()">
+                        <div class="score-preview" id="score-preview" style="display:none"></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Safety Label <span>*</span></label><select
+                            class="form-select" id="f-label">
+                            <option value="EXCELLENT">EXCELLENT (90–100)</option>
+                            <option value="SAFE">SAFE (75–89)</option>
+                            <option value="GOOD" selected>GOOD (65–74)</option>
+                            <option value="MODERATE">MODERATE (55–64)</option>
+                            <option value="MODERATE CAUTION">MODERATE CAUTION (45–54)</option>
+                            <option value="CAUTION">CAUTION (35–44)</option>
+                            <option value="HIGH CAUTION">HIGH CAUTION (&lt;35)</option>
+                        </select></div>
+                </div>
+                <div class="form-group"><label class="form-label">Recommended Consumption <span>*</span></label><select
+                        class="form-select" id="f-consumption">
+                        <option value="DAILY">DAILY — Safe for everyday use</option>
+                        <option value="WEEKLY" selected>WEEKLY — A few times per week</option>
+                        <option value="OCCASIONAL">OCCASIONAL — Treat / once in a while</option>
+                        <option value="AVOID">AVOID — Not recommended</option>
+                    </select></div>
+                <div class="form-group"><label class="form-label">Health Summary <span>*</span></label><textarea
+                        class="form-textarea" id="f-summary"
+                        placeholder="Describe the overall health impact, key concerns, and research findings..."></textarea>
+                </div>
+                <div class="form-group"><label class="form-label">Product Image URL <span
+                            style="color:var(--text3);font-weight:400">(optional)</span></label><input
+                        class="form-input" id="f-image" placeholder="https://... (leave blank for default icon)"></div>
+                <div class="form-group"><label class="form-label">Additives / Ingredients</label>
+                    <div id="additives-container"></div><button class="btn-add-row" onclick="addAdditiveRow()">+ Add
+                        Additive / Ingredient</button>
+                </div>
+                <div class="form-group"><label class="form-label">Safer Alternatives</label>
+                    <div id="alts-container"></div><button class="btn-add-row" onclick="addAltRow()">+ Add
+                        Alternative</button>
+                </div>
+                <div class="form-group"><label class="form-label">Research Sources / References</label>
+                    <div id="sources-container"></div><button class="btn-add-row" onclick="addSourceRow()">+ Add
+                        Source</button>
+                </div>
+                <div class="form-group"><label class="form-label">Regulatory Approvals (comma-separated)</label><input
+                        class="form-input" id="f-approvals" placeholder="e.g. FDA, EFSA, FSSAI, Health Canada"></div>
+                <button class="btn-submit" id="btn-save" onclick="saveProduct()">💾 Save Product to Database</button>
+            </div>
+            <div id="admin-list" class="admin-body" style="display:none;padding:0;">
+                <div id="products-list-wrap"></div>
+            </div>
+            <div id="admin-import" class="admin-body" style="display:none;">
+                <div class="form-group"><label class="form-label">Export Your Custom Products</label>
+                    <p style="font-size:0.8rem;color:var(--text2);margin-bottom:10px;line-height:1.5;">Download all your
+                        custom products as a JSON file.</p><button class="btn-submit" onclick="exportProducts()"
+                        style="background:var(--blue)">⬇️ Export as JSON</button>
+                </div>
+                <div class="form-group" style="margin-top:16px;"><label class="form-label">Import Products from
+                        JSON</label>
+                    <div class="import-box" onclick="document.getElementById('import-file').click()">
+                        <div style="font-size:2rem">📂</div>
+                        <p>Click to select a PureScan JSON export file</p>
+                    </div><input type="file" id="import-file" accept=".json" style="display:none"
+                        onchange="importProducts(event)">
+                    <div id="import-status" style="margin-top:8px;font-size:0.8rem;"></div>
+                </div>
+                <div class="form-group" style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+                    <label class="form-label">🔑 Change Admin Password</label>
+                    <p style="font-size:0.78rem;color:var(--text2);margin-bottom:10px;line-height:1.5;">Enter a new
+                        password. After saving, the new password will be required on your next login.<br><strong>Current
+                            default: control.1234</strong></p>
+                    <input class="form-input" id="new-pw-input" type="password" placeholder="New password (min 8 chars)"
+                        style="margin-bottom:8px;">
+                    <input class="form-input" id="confirm-pw-input" type="password" placeholder="Confirm new password">
+                    <div id="pw-change-msg" style="font-size:0.78rem;margin-top:6px;min-height:16px;"></div>
+                    <button onclick="changeAdminPassword()"
+                        style="width:100%;margin-top:10px;background:var(--green);color:#fff;border:none;border-radius:10px;padding:11px;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">Save
+                        New Password</button>
+                </div>
+                <div class="form-group" style="margin-top:16px;"><label class="form-label" style="color:var(--red)">⚠️
+                        Danger Zone</label><button onclick="clearAllCustom()"
+                        style="width:100%;background:rgba(192,57,43,0.08);color:var(--red);border:1.5px solid rgba(192,57,43,0.2);border-radius:10px;padding:11px;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">🗑️
+                        Delete ALL Custom Products</button></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
